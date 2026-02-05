@@ -130,6 +130,7 @@ crypto_secretbox_open_detached(unsigned char *m, const unsigned char *c,
     }
     if (m == NULL) {
         sodium_memzero(subkey, sizeof subkey);
+        sodium_memzero(block0, sizeof block0);
         return 0;
     }
     ACQUIRE_FENCE;
