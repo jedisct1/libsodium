@@ -90,10 +90,10 @@ crypto_kem_xwing_seed_keypair(unsigned char *pk, unsigned char *sk, const unsign
 
     expand_decaps_key(pk_mlkem, sk_mlkem, pk_x25519, sk_x25519, seed);
 
+    memmove(sk, seed, crypto_kem_xwing_SEEDBYTES);
+
     memcpy(pk, pk_mlkem, crypto_kem_mlkem768_PUBLICKEYBYTES);
     memcpy(pk + crypto_kem_mlkem768_PUBLICKEYBYTES, pk_x25519, crypto_scalarmult_curve25519_BYTES);
-
-    memcpy(sk, seed, crypto_kem_xwing_SEEDBYTES);
 
     sodium_memzero(sk_mlkem, sizeof sk_mlkem);
     sodium_memzero(sk_x25519, sizeof sk_x25519);
