@@ -290,7 +290,7 @@ poly_tomsg(unsigned char msg[32], const poly *a)
         for (j = 0; j < 8; j++) {
             t = (uint32_t) a->coeffs[8 * i + j];
             t += (uint32_t) (((int32_t) a->coeffs[8 * i + j] >> 14) & MLKEM768_Q);
-            t = (((t << 1) + MLKEM768_Q / 2) * 80635) >> 28;
+            t = (((t << 1) + MLKEM768_Q / 2) * 161271) >> 29;
             t &= 1;
             msg[i] |= t << j;
         }
@@ -560,7 +560,7 @@ gen_matrix(polyvec *a, const unsigned char seed[32], int transposed)
 static void
 indcpa_keypair(unsigned char       pk[crypto_kem_mlkem768_PUBLICKEYBYTES],
                unsigned char       sk[MLKEM768_POLYVECBYTES],
-               const unsigned char seed[32])
+               const unsigned char seed[33])
 {
     polyvec        a[MLKEM768_K], e, pkpv, skpv;
     unsigned char  buf[64];
@@ -710,13 +710,13 @@ mlkem768_ref_seed_keypair(unsigned char *pk, unsigned char *sk, const unsigned c
 
     memcpy(indseed, seed, 32);
     indseed[32] = MLKEM768_K;
+    memmove(sk + MLKEM768_POLYVECBYTES + crypto_kem_mlkem768_PUBLICKEYBYTES + 32, seed + 32, 32);
 
     indcpa_keypair(pk, sk, indseed);
     sodium_memzero(indseed, sizeof indseed);
     memcpy(sk + MLKEM768_POLYVECBYTES, pk, crypto_kem_mlkem768_PUBLICKEYBYTES);
     crypto_hash_sha3256(sk + MLKEM768_POLYVECBYTES + crypto_kem_mlkem768_PUBLICKEYBYTES, pk,
                         crypto_kem_mlkem768_PUBLICKEYBYTES);
-    memcpy(sk + MLKEM768_POLYVECBYTES + crypto_kem_mlkem768_PUBLICKEYBYTES + 32, seed + 32, 32);
 
     return 0;
 }
