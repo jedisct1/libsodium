@@ -1,5 +1,5 @@
-#ifndef sign_mldsa44_ref_H
-#define sign_mldsa44_ref_H
+#ifndef pqsign_mldsa44_ref_H
+#define pqsign_mldsa44_ref_H
 
 #include <stddef.h>
 #include <stdint.h>

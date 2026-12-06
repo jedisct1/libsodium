@@ -1,13 +1,13 @@
 #include <stdint.h>
 #include <string.h>
 
-#include "crypto_sign_mldsa44.h"
+#include "crypto_pqsign_mldsa44.h"
 #include "crypto_verify_32.h"
 #include "crypto_xof_shake128.h"
 #include "crypto_xof_shake256.h"
+#include "pqsign_mldsa44_ref.h"
 #include "private/common.h"
 #include "randombytes.h"
-#include "sign_mldsa44_ref.h"
 #include "utils.h"
 
 #define MLDSA44_Q      8380417
@@ -1030,23 +1030,23 @@ mldsa44_ref_seed_keypair(unsigned char *pk, unsigned char *sk, const unsigned ch
     polyvec                   mat[MLDSA44_K], s1, s2, t1, t0;
     crypto_xof_shake256_state state;
     unsigned char             buf[2 * MLDSA44_SEEDBYTES + MLDSA44_CRHBYTES];
-    unsigned char             extseed[crypto_sign_mldsa44_SEEDBYTES + 2];
+    unsigned char             extseed[crypto_pqsign_mldsa44_SEEDBYTES + 2];
     unsigned char            *rho     = buf;
     unsigned char            *rhoprime = buf + MLDSA44_SEEDBYTES;
     unsigned char            *key      = buf + MLDSA44_SEEDBYTES + MLDSA44_CRHBYTES;
     unsigned int              i;
 
     COMPILER_ASSERT(MLDSA44_K == MLDSA44_L);
-    COMPILER_ASSERT(crypto_sign_mldsa44_PUBLICKEYBYTES ==
+    COMPILER_ASSERT(crypto_pqsign_mldsa44_PUBLICKEYBYTES ==
                     MLDSA44_SEEDBYTES + MLDSA44_K * MLDSA44_POLYT1_PACKEDBYTES);
-    COMPILER_ASSERT(crypto_sign_mldsa44_SECRETKEYBYTES ==
+    COMPILER_ASSERT(crypto_pqsign_mldsa44_SECRETKEYBYTES ==
                     MLDSA44_SK_T0_OFFSET + MLDSA44_K * MLDSA44_POLYT0_PACKEDBYTES);
-    COMPILER_ASSERT(crypto_sign_mldsa44_BYTES ==
+    COMPILER_ASSERT(crypto_pqsign_mldsa44_BYTES ==
                     MLDSA44_SIG_H_OFFSET + MLDSA44_POLYVECH_PACKEDBYTES);
 
-    memcpy(extseed, seed, crypto_sign_mldsa44_SEEDBYTES);
-    extseed[crypto_sign_mldsa44_SEEDBYTES]     = MLDSA44_K;
-    extseed[crypto_sign_mldsa44_SEEDBYTES + 1] = MLDSA44_L;
+    memcpy(extseed, seed, crypto_pqsign_mldsa44_SEEDBYTES);
+    extseed[crypto_pqsign_mldsa44_SEEDBYTES]     = MLDSA44_K;
+    extseed[crypto_pqsign_mldsa44_SEEDBYTES + 1] = MLDSA44_L;
 
     crypto_xof_shake256_init(&state);
     crypto_xof_shake256_update(&state, extseed, sizeof extseed);
@@ -1080,7 +1080,7 @@ mldsa44_ref_seed_keypair(unsigned char *pk, unsigned char *sk, const unsigned ch
     memcpy(sk, rho, MLDSA44_SEEDBYTES);
     memcpy(sk + MLDSA44_SK_KEY_OFFSET, key, MLDSA44_SEEDBYTES);
     crypto_xof_shake256(sk + MLDSA44_SK_TR_OFFSET, MLDSA44_TRBYTES, pk,
-                        crypto_sign_mldsa44_PUBLICKEYBYTES);
+                        crypto_pqsign_mldsa44_PUBLICKEYBYTES);
     polyvec_pack_eta(sk + MLDSA44_SK_S2_OFFSET, &s2);
     polyvec_pack_t0(sk + MLDSA44_SK_T0_OFFSET, &t0);
 
@@ -1097,10 +1097,10 @@ mldsa44_ref_seed_keypair(unsigned char *pk, unsigned char *sk, const unsigned ch
 int
 mldsa44_ref_keypair(unsigned char *pk, unsigned char *sk)
 {
-    unsigned char seed[crypto_sign_mldsa44_SEEDBYTES];
+    unsigned char seed[crypto_pqsign_mldsa44_SEEDBYTES];
     int           ret;
 
-    randombytes_buf(seed, crypto_sign_mldsa44_SEEDBYTES);
+    randombytes_buf(seed, crypto_pqsign_mldsa44_SEEDBYTES);
     ret = mldsa44_ref_seed_keypair(pk, sk, seed);
     sodium_memzero(seed, sizeof seed);
 
@@ -1125,7 +1125,7 @@ mldsa44_ref_sign_detached(unsigned char *sig, unsigned long long *siglen_p,
 
     COMPILER_ASSERT(MLDSA44_SIGN_MAX_ITERATIONS * MLDSA44_L <= 65536);
 
-    if (ctxlen > crypto_sign_mldsa44_CONTEXTBYTES_MAX) {
+    if (ctxlen > crypto_pqsign_mldsa44_CONTEXTBYTES_MAX) {
         goto end;
     }
 
@@ -1219,10 +1219,10 @@ end:
     sodium_memzero(rhoprime, sizeof rhoprime);
     sodium_memzero(ctilde, sizeof ctilde);
     if (ret != 0) {
-        memset(sig, 0, crypto_sign_mldsa44_BYTES);
+        memset(sig, 0, crypto_pqsign_mldsa44_BYTES);
     }
     if (siglen_p != NULL) {
-        *siglen_p = (ret == 0) ? crypto_sign_mldsa44_BYTES : 0U;
+        *siglen_p = (ret == 0) ? crypto_pqsign_mldsa44_BYTES : 0U;
     }
     return ret;
 }
@@ -1240,7 +1240,7 @@ mldsa44_ref_verify_detached(const unsigned char *sig, const unsigned char *m,
     unsigned int              i;
     int                       ret;
 
-    if (ctxlen > crypto_sign_mldsa44_CONTEXTBYTES_MAX) {
+    if (ctxlen > crypto_pqsign_mldsa44_CONTEXTBYTES_MAX) {
         return -1;
     }
 
@@ -1253,7 +1253,7 @@ mldsa44_ref_verify_detached(const unsigned char *sig, const unsigned char *m,
     }
     polyvec_unpack_t1(&t1, pk + MLDSA44_SEEDBYTES);
 
-    crypto_xof_shake256(tr, MLDSA44_TRBYTES, pk, crypto_sign_mldsa44_PUBLICKEYBYTES);
+    crypto_xof_shake256(tr, MLDSA44_TRBYTES, pk, crypto_pqsign_mldsa44_PUBLICKEYBYTES);
     hash_message(mu, tr, ctx, ctxlen, m, mlen);
 
     gen_matrix(mat, pk);
