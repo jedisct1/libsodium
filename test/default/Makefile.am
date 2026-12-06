@@ -62,6 +62,7 @@ EXTRA_DIST = \
 	onetimeauth.exp \
 	onetimeauth2.exp \
 	onetimeauth7.exp \
+	pqsign_mldsa44.exp \
 	pqsign_slhdsa_sha2128s.exp \
 	pwhash_argon2i.exp \
 	pwhash_argon2id.exp \
@@ -86,7 +87,6 @@ EXTRA_DIST = \
 	secretstream_xchacha20poly1305.exp \
 	shorthash.exp \
 	sign.exp \
-	sign_mldsa44.exp \
 	siphashx24.exp \
 	sodium_core.exp \
 	sodium_utils.exp \
@@ -168,6 +168,7 @@ DISTCLEANFILES = \
 	onetimeauth.res \
 	onetimeauth2.res \
 	onetimeauth7.res \
+	pqsign_mldsa44.res \
 	pqsign_slhdsa_sha2128s.res \
 	pwhash_argon2i.res \
 	pwhash_argon2id.res \
@@ -192,7 +193,6 @@ DISTCLEANFILES = \
 	secretstream_xchacha20poly1305.res \
 	shorthash.res \
 	sign.res \
-	sign_mldsa44.res \
 	siphashx24.res \
 	sodium_core.res \
 	sodium_utils.res \
@@ -277,6 +277,7 @@ TESTS_TARGETS = \
 	onetimeauth \
 	onetimeauth2 \
 	onetimeauth7 \
+	pqsign_mldsa44 \
 	pqsign_slhdsa_sha2128s \
 	pwhash_argon2i \
 	pwhash_argon2id \
@@ -297,7 +298,6 @@ TESTS_TARGETS = \
 	secretstream_xchacha20poly1305 \
 	shorthash \
 	sign \
-	sign_mldsa44 \
 	sodium_core \
 	sodium_utils \
 	sodium_version \
@@ -500,6 +500,8 @@ onetimeauth2_LDADD        = $(TESTS_LDADD)
 onetimeauth7_SOURCE       = cmptest.h onetimeauth7.c
 onetimeauth7_LDADD        = $(TESTS_LDADD)
 
+pqsign_mldsa44_SOURCE     = cmptest.h pqsign_mldsa44.c
+pqsign_mldsa44_LDADD      = $(TESTS_LDADD)
 pqsign_slhdsa_sha2128s_SOURCE = cmptest.h pqsign_slhdsa_sha2128s.c
 pqsign_slhdsa_sha2128s_LDADD  = $(TESTS_LDADD)
 
@@ -572,8 +574,6 @@ shorthash_LDADD           = $(TESTS_LDADD)
 sign_SOURCE               = cmptest.h sign.c
 sign_LDADD                = $(TESTS_LDADD)
 
-sign_mldsa44_SOURCE       = cmptest.h sign_mldsa44.c
-sign_mldsa44_LDADD        = $(TESTS_LDADD)
 
 siphashx24_SOURCE         = cmptest.h siphashx24.c
 siphashx24_LDADD          = $(TESTS_LDADD)
