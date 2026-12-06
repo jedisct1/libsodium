@@ -1,4 +1,4 @@
-#define TEST_NAME "sign_mldsa44"
+#define TEST_NAME "pqsign_mldsa44"
 #include "cmptest.h"
 static const char wp_seed[] =
     "2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a";
@@ -515,7 +515,7 @@ unhex(unsigned char *bin, size_t bin_maxlen, const char *hex)
 }
 
 static void
-tv_sign_mldsa44(void)
+tv_pqsign_mldsa44(void)
 {
     unsigned char     *pk;
     unsigned char     *sk;
@@ -527,76 +527,77 @@ tv_sign_mldsa44(void)
     unsigned long long siglen;
     size_t             i;
 
-    pk   = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_PUBLICKEYBYTES);
-    sk   = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_SECRETKEYBYTES);
-    sk2  = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_SECRETKEYBYTES);
-    sig  = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_BYTES);
-    sig2 = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_BYTES);
+    pk   = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_PUBLICKEYBYTES);
+    sk   = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_SECRETKEYBYTES);
+    sk2  = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_SECRETKEYBYTES);
+    sig  = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_BYTES);
+    sig2 = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_BYTES);
     m    = (unsigned char *) sodium_malloc(MLEN);
-    ctx  = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_CONTEXTBYTES_MAX + 1);
+    ctx  = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_CONTEXTBYTES_MAX + 1);
 
     for (i = 0; i < MLEN; i++) {
         m[i] = (unsigned char) (i * 7);
     }
-    for (i = 0; i < crypto_sign_mldsa44_CONTEXTBYTES_MAX + 1; i++) {
+    for (i = 0; i < crypto_pqsign_mldsa44_CONTEXTBYTES_MAX + 1; i++) {
         ctx[i] = (unsigned char) (255 - i);
     }
     memset(test_rnd, 0x5a, sizeof test_rnd);
-    assert(crypto_sign_mldsa44_keypair(pk, sk) == 0);
+    assert(crypto_pqsign_mldsa44_keypair(pk, sk) == 0);
 
-    assert(crypto_sign_mldsa44_detached(sig, &siglen, m, MLEN, sk) == 0);
-    assert(siglen == crypto_sign_mldsa44_BYTES);
-    assert(crypto_sign_mldsa44_detached_ctx(sig2, NULL, m, MLEN, guard_page, 0, sk) == 0);
-    assert(memcmp(sig, sig2, crypto_sign_mldsa44_BYTES) == 0);
-    assert(crypto_sign_mldsa44_verify_detached(sig, m, MLEN, pk) == 0);
-    assert(crypto_sign_mldsa44_verify_detached_ctx(sig, m, MLEN, guard_page, 0, pk) == 0);
+    assert(crypto_pqsign_mldsa44_detached(sig, &siglen, m, MLEN, sk) == 0);
+    assert(siglen == crypto_pqsign_mldsa44_BYTES);
+    assert(crypto_pqsign_mldsa44_detached_ctx(sig2, NULL, m, MLEN, guard_page, 0, sk) == 0);
+    assert(memcmp(sig, sig2, crypto_pqsign_mldsa44_BYTES) == 0);
+    assert(crypto_pqsign_mldsa44_verify_detached(sig, m, MLEN, pk) == 0);
+    assert(crypto_pqsign_mldsa44_verify_detached_ctx(sig, m, MLEN, guard_page, 0, pk) == 0);
 
     sig[0] ^= 0x01;
-    assert(crypto_sign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
+    assert(crypto_pqsign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
     sig[0] ^= 0x01;
     sig[32 + 1000] ^= 0x40;
-    assert(crypto_sign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
+    assert(crypto_pqsign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
     sig[32 + 1000] ^= 0x40;
     m[0] ^= 0x01;
-    assert(crypto_sign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
+    assert(crypto_pqsign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
     m[0] ^= 0x01;
     pk[100] ^= 0x01;
-    assert(crypto_sign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
+    assert(crypto_pqsign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
     pk[100] ^= 0x01;
-    assert(crypto_sign_mldsa44_verify_detached_ctx(sig, m, MLEN, ctx, 1, pk) == -1);
+    assert(crypto_pqsign_mldsa44_verify_detached_ctx(sig, m, MLEN, ctx, 1, pk) == -1);
 
-    assert(crypto_sign_mldsa44_detached_ctx(sig, NULL, m, MLEN, ctx,
-                                            crypto_sign_mldsa44_CONTEXTBYTES_MAX, sk) == 0);
-    assert(crypto_sign_mldsa44_verify_detached_ctx(sig, m, MLEN, ctx,
-                                                   crypto_sign_mldsa44_CONTEXTBYTES_MAX, pk) == 0);
-    assert(crypto_sign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
-    assert(crypto_sign_mldsa44_verify_detached_ctx(sig, m, MLEN, ctx,
-                                                   crypto_sign_mldsa44_CONTEXTBYTES_MAX + 1,
-                                                   pk) == -1);
+    assert(crypto_pqsign_mldsa44_detached_ctx(sig, NULL, m, MLEN, ctx,
+                                              crypto_pqsign_mldsa44_CONTEXTBYTES_MAX, sk) == 0);
+    assert(crypto_pqsign_mldsa44_verify_detached_ctx(sig, m, MLEN, ctx,
+                                                     crypto_pqsign_mldsa44_CONTEXTBYTES_MAX,
+                                                     pk) == 0);
+    assert(crypto_pqsign_mldsa44_verify_detached(sig, m, MLEN, pk) == -1);
+    assert(crypto_pqsign_mldsa44_verify_detached_ctx(sig, m, MLEN, ctx,
+                                                     crypto_pqsign_mldsa44_CONTEXTBYTES_MAX + 1,
+                                                     pk) == -1);
 
-    assert(crypto_sign_mldsa44_detached(sig, NULL, guard_page, 0, sk) == 0);
-    assert(crypto_sign_mldsa44_verify_detached(sig, guard_page, 0, pk) == 0);
-    assert(crypto_sign_mldsa44_verify_detached_ctx(sig, NULL, 0, NULL, 0, pk) == 0);
+    assert(crypto_pqsign_mldsa44_detached(sig, NULL, guard_page, 0, sk) == 0);
+    assert(crypto_pqsign_mldsa44_verify_detached(sig, guard_page, 0, pk) == 0);
+    assert(crypto_pqsign_mldsa44_verify_detached_ctx(sig, NULL, 0, NULL, 0, pk) == 0);
 
-    memcpy(sk2, sk, crypto_sign_mldsa44_SECRETKEYBYTES);
+    memcpy(sk2, sk, crypto_pqsign_mldsa44_SECRETKEYBYTES);
     sk2[128] |= 0x07;
-    memset(sig, 0xa5, crypto_sign_mldsa44_BYTES);
+    memset(sig, 0xa5, crypto_pqsign_mldsa44_BYTES);
     siglen = 1;
-    assert(crypto_sign_mldsa44_detached(sig, &siglen, m, MLEN, sk2) == -1);
-    assert(siglen == 0 && sodium_is_zero(sig, crypto_sign_mldsa44_BYTES));
-    memcpy(sk2, sk, crypto_sign_mldsa44_SECRETKEYBYTES);
+    assert(crypto_pqsign_mldsa44_detached(sig, &siglen, m, MLEN, sk2) == -1);
+    assert(siglen == 0 && sodium_is_zero(sig, crypto_pqsign_mldsa44_BYTES));
+    memcpy(sk2, sk, crypto_pqsign_mldsa44_SECRETKEYBYTES);
     sk2[128 + 4 * 96 + 95] |= 0xe0;
-    memset(sig, 0xa5, crypto_sign_mldsa44_BYTES);
+    memset(sig, 0xa5, crypto_pqsign_mldsa44_BYTES);
     siglen = 1;
-    assert(crypto_sign_mldsa44_detached_ctx(sig, &siglen, m, MLEN, ctx, 1, sk2) == -1);
-    assert(siglen == 0 && sodium_is_zero(sig, crypto_sign_mldsa44_BYTES));
+    assert(crypto_pqsign_mldsa44_detached_ctx(sig, &siglen, m, MLEN, ctx, 1, sk2) == -1);
+    assert(siglen == 0 && sodium_is_zero(sig, crypto_pqsign_mldsa44_BYTES));
 
-    assert(crypto_sign_mldsa44_bytes() == crypto_sign_mldsa44_BYTES);
-    assert(crypto_sign_mldsa44_publickeybytes() == crypto_sign_mldsa44_PUBLICKEYBYTES);
-    assert(crypto_sign_mldsa44_secretkeybytes() == crypto_sign_mldsa44_SECRETKEYBYTES);
-    assert(crypto_sign_mldsa44_seedbytes() == crypto_sign_mldsa44_SEEDBYTES);
-    assert(crypto_sign_mldsa44_contextbytes_max() == crypto_sign_mldsa44_CONTEXTBYTES_MAX);
-    assert(crypto_sign_mldsa44_messagebytes_max() == crypto_sign_mldsa44_MESSAGEBYTES_MAX);
+    assert(crypto_pqsign_mldsa44_bytes() == crypto_pqsign_mldsa44_BYTES);
+    assert(crypto_pqsign_mldsa44_publickeybytes() == crypto_pqsign_mldsa44_PUBLICKEYBYTES);
+    assert(crypto_pqsign_mldsa44_secretkeybytes() == crypto_pqsign_mldsa44_SECRETKEYBYTES);
+    assert(crypto_pqsign_mldsa44_seedbytes() == crypto_pqsign_mldsa44_SEEDBYTES);
+    assert(crypto_pqsign_mldsa44_contextbytes_max() == crypto_pqsign_mldsa44_CONTEXTBYTES_MAX);
+    assert(crypto_pqsign_mldsa44_messagebytes_max() == crypto_pqsign_mldsa44_MESSAGEBYTES_MAX);
 
     sodium_free(ctx);
     sodium_free(m);
@@ -606,11 +607,11 @@ tv_sign_mldsa44(void)
     sodium_free(sk);
     sodium_free(pk);
 
-    printf("tv_sign_mldsa44: ok\n");
+    printf("tv_pqsign_mldsa44: ok\n");
 }
 
 static void
-tv_sign_mldsa44_vectors(void)
+tv_pqsign_mldsa44_vectors(void)
 {
     unsigned char     *pk;
     unsigned char     *sk;
@@ -624,16 +625,16 @@ tv_sign_mldsa44_vectors(void)
     char               hex[65];
     int                ok, all_ok;
 
-    pk   = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_PUBLICKEYBYTES);
-    sk   = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_SECRETKEYBYTES);
-    sig  = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_BYTES);
-    base = (unsigned char *) sodium_malloc(crypto_sign_mldsa44_BYTES);
+    pk   = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_PUBLICKEYBYTES);
+    sk   = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_SECRETKEYBYTES);
+    sig  = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_BYTES);
+    base = (unsigned char *) sodium_malloc(crypto_pqsign_mldsa44_BYTES);
 
     unhex(seed, sizeof seed, acvp_seed);
-    assert(crypto_sign_mldsa44_seed_keypair(pk, sk, seed) == 0);
-    sha256_hex(hex, pk, crypto_sign_mldsa44_PUBLICKEYBYTES);
+    assert(crypto_pqsign_mldsa44_seed_keypair(pk, sk, seed) == 0);
+    sha256_hex(hex, pk, crypto_pqsign_mldsa44_PUBLICKEYBYTES);
     ok = strcmp(hex, acvp_pk_sha256) == 0;
-    sha256_hex(hex, sk, crypto_sign_mldsa44_SECRETKEYBYTES);
+    sha256_hex(hex, sk, crypto_pqsign_mldsa44_SECRETKEYBYTES);
     ok &= strcmp(hex, acvp_sk_sha256) == 0;
     printf("ACVP key generation: %s\n", ok ? "ok" : "FAILED");
 
@@ -645,30 +646,30 @@ tv_sign_mldsa44_vectors(void)
         ok = 1;
         if (v->seed != NULL) {
             unhex(seed, sizeof seed, v->seed);
-            assert(crypto_sign_mldsa44_seed_keypair(pk, sk, seed) == 0);
-            sha256_hex(hex, pk, crypto_sign_mldsa44_PUBLICKEYBYTES);
+            assert(crypto_pqsign_mldsa44_seed_keypair(pk, sk, seed) == 0);
+            sha256_hex(hex, pk, crypto_pqsign_mldsa44_PUBLICKEYBYTES);
             ok &= strcmp(hex, v->pk_sha256) == 0;
         } else {
-            unhex(sk, crypto_sign_mldsa44_SECRETKEYBYTES, v->sk);
+            unhex(sk, crypto_pqsign_mldsa44_SECRETKEYBYTES, v->sk);
         }
         msglen = unhex(msg, sizeof msg, v->msg);
         ctxlen = unhex(ctx, sizeof ctx, v->ctx);
         memset(test_rnd, 0, sizeof test_rnd);
         unhex(test_rnd, sizeof test_rnd, v->rnd);
         siglen = 1;
-        ret = crypto_sign_mldsa44_detached_ctx(sig, &siglen, msg, msglen, ctx, ctxlen, sk);
+        ret = crypto_pqsign_mldsa44_detached_ctx(sig, &siglen, msg, msglen, ctx, ctxlen, sk);
         if (v->sig_sha256 == NULL) {
-            ok &= ret == -1 && siglen == 0 && sodium_is_zero(sig, crypto_sign_mldsa44_BYTES);
+            ok &= ret == -1 && siglen == 0 && sodium_is_zero(sig, crypto_pqsign_mldsa44_BYTES);
         } else {
-            sha256_hex(hex, sig, crypto_sign_mldsa44_BYTES);
-            ok &= ret == 0 && siglen == crypto_sign_mldsa44_BYTES && strcmp(hex, v->sig_sha256) == 0;
+            sha256_hex(hex, sig, crypto_pqsign_mldsa44_BYTES);
+            ok &= ret == 0 && siglen == crypto_pqsign_mldsa44_BYTES && strcmp(hex, v->sig_sha256) == 0;
             if (v->seed != NULL) {
-                ok &= crypto_sign_mldsa44_verify_detached_ctx(sig, msg, msglen, ctx, ctxlen, pk) ==
-                      0;
+                ok &= crypto_pqsign_mldsa44_verify_detached_ctx(sig, msg, msglen, ctx, ctxlen,
+                                                                pk) == 0;
             }
         }
         if (i == base_index) {
-            memcpy(base, sig, crypto_sign_mldsa44_BYTES);
+            memcpy(base, sig, crypto_pqsign_mldsa44_BYTES);
         }
         if (!ok) {
             printf("Wycheproof %s tcId %u: FAILED\n", v->file, v->tc_id);
@@ -678,30 +679,30 @@ tv_sign_mldsa44_vectors(void)
     printf("Wycheproof signing: %s\n", all_ok ? "ok" : "FAILED");
 
     unhex(seed, sizeof seed, sign_vectors[base_index].seed);
-    assert(crypto_sign_mldsa44_seed_keypair(pk, sk, seed) == 0);
+    assert(crypto_pqsign_mldsa44_seed_keypair(pk, sk, seed) == 0);
     msglen = unhex(msg, sizeof msg, sign_vectors[base_index].msg);
-    all_ok = crypto_sign_mldsa44_verify_detached(base, msg, msglen, pk) == 0;
+    all_ok = crypto_pqsign_mldsa44_verify_detached(base, msg, msglen, pk) == 0;
     for (j = 15; j <= 18; j++) {
-        memcpy(sig, base, crypto_sign_mldsa44_BYTES);
+        memcpy(sig, base, crypto_pqsign_mldsa44_BYTES);
         for (i = 0; i < sizeof sig_patches / sizeof sig_patches[0]; i++) {
             if (sig_patches[i].tc_id == j) {
-                unhex(sig + sig_patches[i].offset, crypto_sign_mldsa44_BYTES - sig_patches[i].offset,
+                unhex(sig + sig_patches[i].offset, crypto_pqsign_mldsa44_BYTES - sig_patches[i].offset,
                       sig_patches[i].bytes);
             }
         }
-        all_ok &= crypto_sign_mldsa44_verify_detached(sig, msg, msglen, pk) == -1;
+        all_ok &= crypto_pqsign_mldsa44_verify_detached(sig, msg, msglen, pk) == -1;
     }
     msglen = unhex(msg, sizeof msg, wp_tc125_msg);
-    unhex(sig, crypto_sign_mldsa44_BYTES, wp_tc125_sig);
-    all_ok &= crypto_sign_mldsa44_verify_detached(sig, msg, msglen, pk) == -1;
-    unhex(sig, crypto_sign_mldsa44_BYTES, wp_tc126_sig);
-    all_ok &= crypto_sign_mldsa44_verify_detached(sig, msg, msglen, pk) == -1;
+    unhex(sig, crypto_pqsign_mldsa44_BYTES, wp_tc125_sig);
+    all_ok &= crypto_pqsign_mldsa44_verify_detached(sig, msg, msglen, pk) == -1;
+    unhex(sig, crypto_pqsign_mldsa44_BYTES, wp_tc126_sig);
+    all_ok &= crypto_pqsign_mldsa44_verify_detached(sig, msg, msglen, pk) == -1;
 
-    memset(pk, 0, crypto_sign_mldsa44_PUBLICKEYBYTES);
+    memset(pk, 0, crypto_pqsign_mldsa44_PUBLICKEYBYTES);
     memset(pk, 0x2a, 32);
     msglen = unhex(msg, sizeof msg, wp_tc68_msg);
-    unhex(sig, crypto_sign_mldsa44_BYTES, wp_tc68_sig);
-    all_ok &= crypto_sign_mldsa44_verify_detached(sig, msg, msglen, pk) == 0;
+    unhex(sig, crypto_pqsign_mldsa44_BYTES, wp_tc68_sig);
+    all_ok &= crypto_pqsign_mldsa44_verify_detached(sig, msg, msglen, pk) == 0;
     printf("Wycheproof verification: %s\n", all_ok ? "ok" : "FAILED");
 
     sodium_free(base);
@@ -714,8 +715,8 @@ int
 main(void)
 {
     randombytes_set_implementation(&test_rng);
-    tv_sign_mldsa44();
-    tv_sign_mldsa44_vectors();
+    tv_pqsign_mldsa44();
+    tv_pqsign_mldsa44_vectors();
 
     return 0;
 }

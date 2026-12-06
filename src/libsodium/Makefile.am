@@ -73,6 +73,9 @@ libsodium_la_SOURCES = \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna32.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna64.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna.c \
+	crypto_pqsign/mldsa44/pqsign_mldsa44.c \
+	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c \
+	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h \
 	crypto_pwhash/argon2/argon2-core.c \
 	crypto_pwhash/argon2/argon2-core.h \
 	crypto_pwhash/argon2/argon2-encoding.c \
@@ -107,9 +110,6 @@ libsodium_la_SOURCES = \
 	crypto_sign/ed25519/ref10/open.c \
 	crypto_sign/ed25519/ref10/sign.c \
 	crypto_sign/ed25519/ref10/sign_ed25519_ref10.h \
-	crypto_sign/mldsa44/sign_mldsa44.c \
-	crypto_sign/mldsa44/ref/sign_mldsa44_ref.c \
-	crypto_sign/mldsa44/ref/sign_mldsa44_ref.h \
 	crypto_stream/chacha20/stream_chacha20.c \
 	crypto_stream/chacha20/stream_chacha20.h \
 	crypto_stream/chacha20/ref/chacha20_ref.h \

@@ -45,12 +45,6 @@
     <ClCompile Include="..\..\src\libsodium\crypto_sign\crypto_sign.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\libsodium\crypto_sign\mldsa44\sign_mldsa44.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\libsodium\crypto_sign\mldsa44\ref\sign_mldsa44_ref.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\libsodium\crypto_sign\ed25519\sign_ed25519.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -181,6 +175,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\libsodium\crypto_kdf\hkdf\kdf_hkdf_sha512.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\libsodium\crypto_pqsign\mldsa44\pqsign_mldsa44.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\libsodium\crypto_pqsign\mldsa44\ref\pqsign_mldsa44_ref.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\libsodium\crypto_shorthash\crypto_shorthash.c">
@@ -482,9 +482,6 @@
     <ClInclude Include="..\..\src\libsodium\crypto_generichash\blake2b\ref\blake2b-compress-sse41.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\libsodium\crypto_sign\mldsa44\ref\sign_mldsa44_ref.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\src\libsodium\crypto_sign\ed25519\ref10\sign_ed25519_ref10.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -492,6 +489,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_stream_salsa2012.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_pqsign_mldsa44.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_auth.h">
@@ -704,9 +704,6 @@
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_scalarmult_ed25519.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_sign_mldsa44.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_ipcrypt.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -795,6 +792,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\libsodium\crypto_xof\turboshake128\ref\turboshake128_ref.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\libsodium\crypto_pqsign\mldsa44\ref\pqsign_mldsa44_ref.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\libsodium\crypto_shorthash\siphash24\ref\shorthash_siphash_ref.h">

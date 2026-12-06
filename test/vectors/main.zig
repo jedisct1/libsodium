@@ -76,9 +76,9 @@ fn runSuite(allocator: Allocator, data: []const u8, tag: fetch.SuiteTag) !Result
 
         .kem_mlkem768 => kem.run(allocator, data),
 
-        .sign_mldsa44_verify => mldsa.runVerify(allocator, data),
-        .sign_mldsa44_sign_seed,
-        .sign_mldsa44_sign_noseed,
+        .pqsign_mldsa44_verify => mldsa.runVerify(allocator, data),
+        .pqsign_mldsa44_sign_seed,
+        .pqsign_mldsa44_sign_noseed,
         => mldsa.runSign(allocator, data),
     };
 }
