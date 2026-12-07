@@ -180,6 +180,12 @@
     <ClCompile Include="..\..\src\libsodium\crypto_kdf\hkdf\kdf_hkdf_sha512.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\libsodium\crypto_pqsign\slhdsa\pqsign_slhdsa_sha2128s.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\libsodium\crypto_pqsign\slhdsa\ref\pqsign_slhdsa_sha2128s_ref.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\libsodium\crypto_shorthash\crypto_shorthash.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -587,6 +593,9 @@
     <ClInclude Include="..\..\src\libsodium\include\sodium\randombytes_sysrandom.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_pqsign_slhdsa_sha2128s.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_xof_turboshake256.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -707,6 +716,9 @@
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_sign_edwards25519sha512batch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\src\libsodium\include\sodium\private\sha256_transform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\src\libsodium\include\sodium\private\ed25519_ref10.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -786,6 +798,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\libsodium\crypto_xof\turboshake128\ref\turboshake128_ref.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\libsodium\crypto_pqsign\slhdsa\ref\pqsign_slhdsa_sha2128s_ref.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\libsodium\crypto_shorthash\siphash24\ref\shorthash_siphash_ref.h">
