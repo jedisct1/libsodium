@@ -36,6 +36,7 @@
 #include "crypto_hash_sha256.h"
 #include "private/common.h"
 #include "private/implementations.h"
+#include "private/sha256_transform.h"
 #include "runtime.h"
 #include "utils.h"
 
@@ -172,7 +173,6 @@ sha256_transform_cp(uint32_t state[8], const unsigned char *in, size_t blocks)
         in += 64;
         blocks--;
     }
-    sodium_memzero((void *) tmp32, sizeof tmp32);
 }
 
 typedef void (*sha256_transform_fn)(uint32_t state[8], const unsigned char *in, size_t blocks);
@@ -289,6 +289,12 @@ crypto_hash_sha256(unsigned char *out, const unsigned char *in,
     crypto_hash_sha256_final(&state, out);
 
     return 0;
+}
+
+void
+_crypto_hash_sha256_transform(uint32_t state[8], const unsigned char *in, size_t blocks)
+{
+    sha256_transform(state, in, blocks);
 }
 
 int

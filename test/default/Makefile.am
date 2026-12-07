@@ -62,6 +62,7 @@ EXTRA_DIST = \
 	onetimeauth.exp \
 	onetimeauth2.exp \
 	onetimeauth7.exp \
+	pqsign_slhdsa_sha2128s.exp \
 	pwhash_argon2i.exp \
 	pwhash_argon2id.exp \
 	pwhash_argon2id2.exp \
@@ -166,6 +167,7 @@ DISTCLEANFILES = \
 	onetimeauth.res \
 	onetimeauth2.res \
 	onetimeauth7.res \
+	pqsign_slhdsa_sha2128s.res \
 	pwhash_argon2i.res \
 	pwhash_argon2id.res \
 	pwhash_argon2id2.res \
@@ -273,6 +275,7 @@ TESTS_TARGETS = \
 	onetimeauth \
 	onetimeauth2 \
 	onetimeauth7 \
+	pqsign_slhdsa_sha2128s \
 	pwhash_argon2i \
 	pwhash_argon2id \
 	pwhash_argon2id2 \
@@ -493,6 +496,9 @@ onetimeauth2_LDADD        = $(TESTS_LDADD)
 
 onetimeauth7_SOURCE       = cmptest.h onetimeauth7.c
 onetimeauth7_LDADD        = $(TESTS_LDADD)
+
+pqsign_slhdsa_sha2128s_SOURCE = cmptest.h pqsign_slhdsa_sha2128s.c
+pqsign_slhdsa_sha2128s_LDADD  = $(TESTS_LDADD)
 
 pwhash_argon2i_SOURCE     = cmptest.h pwhash_argon2i.c
 pwhash_argon2i_LDADD      = $(TESTS_LDADD)

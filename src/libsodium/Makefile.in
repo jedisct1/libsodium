@@ -339,6 +339,9 @@ am__libsodium_la_SOURCES_DIST =  \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna32.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna64.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna.c \
+	crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.h \
 	crypto_pwhash/argon2/argon2-core.c \
 	crypto_pwhash/argon2/argon2-core.h \
 	crypto_pwhash/argon2/argon2-encoding.c \
@@ -397,6 +400,7 @@ am__libsodium_la_SOURCES_DIST =  \
 	include/sodium/private/ed25519_ref10.h \
 	include/sodium/private/implementations.h \
 	include/sodium/private/mutex.h include/sodium/private/quirks.h \
+	include/sodium/private/sha256_transform.h \
 	include/sodium/private/sse2_64_32.h \
 	include/sodium/private/softaes.h randombytes/randombytes.c \
 	sodium/codecs.c sodium/core.c sodium/runtime.c sodium/utils.c \
@@ -528,6 +532,8 @@ am_libsodium_la_OBJECTS =  \
 	crypto_onetimeauth/libsodium_la-crypto_onetimeauth.lo \
 	crypto_onetimeauth/poly1305/libsodium_la-onetimeauth_poly1305.lo \
 	crypto_onetimeauth/poly1305/donna/libsodium_la-poly1305_donna.lo \
+	crypto_pqsign/slhdsa/libsodium_la-pqsign_slhdsa_sha2128s.lo \
+	crypto_pqsign/slhdsa/ref/libsodium_la-pqsign_slhdsa_sha2128s_ref.lo \
 	crypto_pwhash/argon2/libsodium_la-argon2-core.lo \
 	crypto_pwhash/argon2/libsodium_la-argon2-encoding.lo \
 	crypto_pwhash/argon2/libsodium_la-argon2-fill-block-ref.lo \
@@ -694,6 +700,8 @@ am__depfiles_remade = crypto_aead/aegis128l/$(DEPDIR)/libaesni_la-aegis128l_aesn
 	crypto_onetimeauth/poly1305/$(DEPDIR)/libsodium_la-onetimeauth_poly1305.Plo \
 	crypto_onetimeauth/poly1305/donna/$(DEPDIR)/libsodium_la-poly1305_donna.Plo \
 	crypto_onetimeauth/poly1305/sse2/$(DEPDIR)/libsse2_la-poly1305_sse2.Plo \
+	crypto_pqsign/slhdsa/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s.Plo \
+	crypto_pqsign/slhdsa/ref/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s_ref.Plo \
 	crypto_pwhash/$(DEPDIR)/libsodium_la-crypto_pwhash.Plo \
 	crypto_pwhash/argon2/$(DEPDIR)/libarmcrypto_la-argon2-fill-block-neon.Plo \
 	crypto_pwhash/argon2/$(DEPDIR)/libavx2_la-argon2-fill-block-avx2.Plo \
@@ -1125,6 +1133,9 @@ libsodium_la_SOURCES = crypto_aead/aegis128l/aead_aegis128l.c \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna32.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna64.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna.c \
+	crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.h \
 	crypto_pwhash/argon2/argon2-core.c \
 	crypto_pwhash/argon2/argon2-core.h \
 	crypto_pwhash/argon2/argon2-encoding.c \
@@ -1183,6 +1194,7 @@ libsodium_la_SOURCES = crypto_aead/aegis128l/aead_aegis128l.c \
 	include/sodium/private/ed25519_ref10.h \
 	include/sodium/private/implementations.h \
 	include/sodium/private/mutex.h include/sodium/private/quirks.h \
+	include/sodium/private/sha256_transform.h \
 	include/sodium/private/sse2_64_32.h \
 	include/sodium/private/softaes.h randombytes/randombytes.c \
 	sodium/codecs.c sodium/core.c sodium/runtime.c sodium/utils.c \
@@ -1908,6 +1920,24 @@ crypto_onetimeauth/poly1305/donna/$(DEPDIR)/$(am__dirstamp):
 crypto_onetimeauth/poly1305/donna/libsodium_la-poly1305_donna.lo:  \
 	crypto_onetimeauth/poly1305/donna/$(am__dirstamp) \
 	crypto_onetimeauth/poly1305/donna/$(DEPDIR)/$(am__dirstamp)
+crypto_pqsign/slhdsa/$(am__dirstamp):
+	@$(MKDIR_P) crypto_pqsign/slhdsa
+	@: >>crypto_pqsign/slhdsa/$(am__dirstamp)
+crypto_pqsign/slhdsa/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) crypto_pqsign/slhdsa/$(DEPDIR)
+	@: >>crypto_pqsign/slhdsa/$(DEPDIR)/$(am__dirstamp)
+crypto_pqsign/slhdsa/libsodium_la-pqsign_slhdsa_sha2128s.lo:  \
+	crypto_pqsign/slhdsa/$(am__dirstamp) \
+	crypto_pqsign/slhdsa/$(DEPDIR)/$(am__dirstamp)
+crypto_pqsign/slhdsa/ref/$(am__dirstamp):
+	@$(MKDIR_P) crypto_pqsign/slhdsa/ref
+	@: >>crypto_pqsign/slhdsa/ref/$(am__dirstamp)
+crypto_pqsign/slhdsa/ref/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) crypto_pqsign/slhdsa/ref/$(DEPDIR)
+	@: >>crypto_pqsign/slhdsa/ref/$(DEPDIR)/$(am__dirstamp)
+crypto_pqsign/slhdsa/ref/libsodium_la-pqsign_slhdsa_sha2128s_ref.lo:  \
+	crypto_pqsign/slhdsa/ref/$(am__dirstamp) \
+	crypto_pqsign/slhdsa/ref/$(DEPDIR)/$(am__dirstamp)
 crypto_pwhash/argon2/libsodium_la-argon2-core.lo:  \
 	crypto_pwhash/argon2/$(am__dirstamp) \
 	crypto_pwhash/argon2/$(DEPDIR)/$(am__dirstamp)
@@ -2530,6 +2560,10 @@ mostlyclean-compile:
 	-rm -f crypto_onetimeauth/poly1305/donna/*.lo
 	-rm -f crypto_onetimeauth/poly1305/sse2/*.$(OBJEXT)
 	-rm -f crypto_onetimeauth/poly1305/sse2/*.lo
+	-rm -f crypto_pqsign/slhdsa/*.$(OBJEXT)
+	-rm -f crypto_pqsign/slhdsa/*.lo
+	-rm -f crypto_pqsign/slhdsa/ref/*.$(OBJEXT)
+	-rm -f crypto_pqsign/slhdsa/ref/*.lo
 	-rm -f crypto_pwhash/*.$(OBJEXT)
 	-rm -f crypto_pwhash/*.lo
 	-rm -f crypto_pwhash/argon2/*.$(OBJEXT)
@@ -2697,6 +2731,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_onetimeauth/poly1305/$(DEPDIR)/libsodium_la-onetimeauth_poly1305.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_onetimeauth/poly1305/donna/$(DEPDIR)/libsodium_la-poly1305_donna.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_onetimeauth/poly1305/sse2/$(DEPDIR)/libsse2_la-poly1305_sse2.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@crypto_pqsign/slhdsa/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@crypto_pqsign/slhdsa/ref/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s_ref.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_pwhash/$(DEPDIR)/libsodium_la-crypto_pwhash.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_pwhash/argon2/$(DEPDIR)/libarmcrypto_la-argon2-fill-block-neon.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_pwhash/argon2/$(DEPDIR)/libavx2_la-argon2-fill-block-avx2.Plo@am__quote@ # am--include-marker
@@ -3322,6 +3358,20 @@ crypto_onetimeauth/poly1305/donna/libsodium_la-poly1305_donna.lo: crypto_onetime
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsodium_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crypto_onetimeauth/poly1305/donna/libsodium_la-poly1305_donna.lo `test -f 'crypto_onetimeauth/poly1305/donna/poly1305_donna.c' || echo '$(srcdir)/'`crypto_onetimeauth/poly1305/donna/poly1305_donna.c
 
+crypto_pqsign/slhdsa/libsodium_la-pqsign_slhdsa_sha2128s.lo: crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsodium_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crypto_pqsign/slhdsa/libsodium_la-pqsign_slhdsa_sha2128s.lo -MD -MP -MF crypto_pqsign/slhdsa/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s.Tpo -c -o crypto_pqsign/slhdsa/libsodium_la-pqsign_slhdsa_sha2128s.lo `test -f 'crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c' || echo '$(srcdir)/'`crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crypto_pqsign/slhdsa/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s.Tpo crypto_pqsign/slhdsa/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c' object='crypto_pqsign/slhdsa/libsodium_la-pqsign_slhdsa_sha2128s.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsodium_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crypto_pqsign/slhdsa/libsodium_la-pqsign_slhdsa_sha2128s.lo `test -f 'crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c' || echo '$(srcdir)/'`crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c
+
+crypto_pqsign/slhdsa/ref/libsodium_la-pqsign_slhdsa_sha2128s_ref.lo: crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsodium_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crypto_pqsign/slhdsa/ref/libsodium_la-pqsign_slhdsa_sha2128s_ref.lo -MD -MP -MF crypto_pqsign/slhdsa/ref/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s_ref.Tpo -c -o crypto_pqsign/slhdsa/ref/libsodium_la-pqsign_slhdsa_sha2128s_ref.lo `test -f 'crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c' || echo '$(srcdir)/'`crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crypto_pqsign/slhdsa/ref/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s_ref.Tpo crypto_pqsign/slhdsa/ref/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s_ref.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c' object='crypto_pqsign/slhdsa/ref/libsodium_la-pqsign_slhdsa_sha2128s_ref.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsodium_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crypto_pqsign/slhdsa/ref/libsodium_la-pqsign_slhdsa_sha2128s_ref.lo `test -f 'crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c' || echo '$(srcdir)/'`crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c
+
 crypto_pwhash/argon2/libsodium_la-argon2-core.lo: crypto_pwhash/argon2/argon2-core.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsodium_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crypto_pwhash/argon2/libsodium_la-argon2-core.lo -MD -MP -MF crypto_pwhash/argon2/$(DEPDIR)/libsodium_la-argon2-core.Tpo -c -o crypto_pwhash/argon2/libsodium_la-argon2-core.lo `test -f 'crypto_pwhash/argon2/argon2-core.c' || echo '$(srcdir)/'`crypto_pwhash/argon2/argon2-core.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crypto_pwhash/argon2/$(DEPDIR)/libsodium_la-argon2-core.Tpo crypto_pwhash/argon2/$(DEPDIR)/libsodium_la-argon2-core.Plo
@@ -3914,6 +3964,8 @@ clean-libtool:
 	-rm -rf crypto_onetimeauth/poly1305/.libs crypto_onetimeauth/poly1305/_libs
 	-rm -rf crypto_onetimeauth/poly1305/donna/.libs crypto_onetimeauth/poly1305/donna/_libs
 	-rm -rf crypto_onetimeauth/poly1305/sse2/.libs crypto_onetimeauth/poly1305/sse2/_libs
+	-rm -rf crypto_pqsign/slhdsa/.libs crypto_pqsign/slhdsa/_libs
+	-rm -rf crypto_pqsign/slhdsa/ref/.libs crypto_pqsign/slhdsa/ref/_libs
 	-rm -rf crypto_pwhash/.libs crypto_pwhash/_libs
 	-rm -rf crypto_pwhash/argon2/.libs crypto_pwhash/argon2/_libs
 	-rm -rf crypto_pwhash/scryptsalsa208sha256/.libs crypto_pwhash/scryptsalsa208sha256/_libs
@@ -4327,6 +4379,10 @@ distclean-generic:
 	-$(am__rm_f) crypto_onetimeauth/poly1305/donna/$(am__dirstamp)
 	-$(am__rm_f) crypto_onetimeauth/poly1305/sse2/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) crypto_onetimeauth/poly1305/sse2/$(am__dirstamp)
+	-$(am__rm_f) crypto_pqsign/slhdsa/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) crypto_pqsign/slhdsa/$(am__dirstamp)
+	-$(am__rm_f) crypto_pqsign/slhdsa/ref/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) crypto_pqsign/slhdsa/ref/$(am__dirstamp)
 	-$(am__rm_f) crypto_pwhash/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) crypto_pwhash/$(am__dirstamp)
 	-$(am__rm_f) crypto_pwhash/argon2/$(DEPDIR)/$(am__dirstamp)
@@ -4500,6 +4556,8 @@ distclean: distclean-recursive
 	-rm -f crypto_onetimeauth/poly1305/$(DEPDIR)/libsodium_la-onetimeauth_poly1305.Plo
 	-rm -f crypto_onetimeauth/poly1305/donna/$(DEPDIR)/libsodium_la-poly1305_donna.Plo
 	-rm -f crypto_onetimeauth/poly1305/sse2/$(DEPDIR)/libsse2_la-poly1305_sse2.Plo
+	-rm -f crypto_pqsign/slhdsa/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s.Plo
+	-rm -f crypto_pqsign/slhdsa/ref/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s_ref.Plo
 	-rm -f crypto_pwhash/$(DEPDIR)/libsodium_la-crypto_pwhash.Plo
 	-rm -f crypto_pwhash/argon2/$(DEPDIR)/libarmcrypto_la-argon2-fill-block-neon.Plo
 	-rm -f crypto_pwhash/argon2/$(DEPDIR)/libavx2_la-argon2-fill-block-avx2.Plo
@@ -4692,6 +4750,8 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f crypto_onetimeauth/poly1305/$(DEPDIR)/libsodium_la-onetimeauth_poly1305.Plo
 	-rm -f crypto_onetimeauth/poly1305/donna/$(DEPDIR)/libsodium_la-poly1305_donna.Plo
 	-rm -f crypto_onetimeauth/poly1305/sse2/$(DEPDIR)/libsse2_la-poly1305_sse2.Plo
+	-rm -f crypto_pqsign/slhdsa/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s.Plo
+	-rm -f crypto_pqsign/slhdsa/ref/$(DEPDIR)/libsodium_la-pqsign_slhdsa_sha2128s_ref.Plo
 	-rm -f crypto_pwhash/$(DEPDIR)/libsodium_la-crypto_pwhash.Plo
 	-rm -f crypto_pwhash/argon2/$(DEPDIR)/libarmcrypto_la-argon2-fill-block-neon.Plo
 	-rm -f crypto_pwhash/argon2/$(DEPDIR)/libavx2_la-argon2-fill-block-avx2.Plo
