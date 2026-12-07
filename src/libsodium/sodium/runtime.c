@@ -14,6 +14,9 @@
 #if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
 # include <intrin.h>
 #endif
+#if defined(_WIN32) && (defined(_M_ARM64) || defined(__aarch64__))
+# include <windows.h>
+#endif
 
 #include "private/common.h"
 #include "runtime.h"
@@ -22,6 +25,7 @@ typedef struct CPUFeatures_ {
     int initialized;
     int has_neon;
     int has_armcrypto;
+    int has_armsha2;
     int has_sse2;
     int has_sse3;
     int has_ssse3;
@@ -31,6 +35,7 @@ typedef struct CPUFeatures_ {
     int has_avx512f;
     int has_pclmul;
     int has_aesni;
+    int has_shani;
     int has_rdrand;
 } CPUFeatures;
 
@@ -38,6 +43,7 @@ static CPUFeatures _cpu_features;
 
 #define CPUID_EBX_AVX2    0x00000020
 #define CPUID_EBX_AVX512F 0x00010000
+#define CPUID_EBX_SHA     0x20000000
 
 #define CPUID_ECX_SSE3    0x00000001
 #define CPUID_ECX_PCLMUL  0x00000002
@@ -62,6 +68,7 @@ _sodium_runtime_arm_cpu_features(CPUFeatures * const cpu_features)
 {
     cpu_features->has_neon = 0;
     cpu_features->has_armcrypto = 0;
+    cpu_features->has_armsha2 = 0;
 
 #ifndef __ARM_ARCH
     return -1; /* LCOV_EXCL_LINE */
@@ -147,6 +154,41 @@ _sodium_runtime_arm_cpu_features(CPUFeatures * const cpu_features)
 # endif
 #endif
 
+#if defined(__ARM_FEATURE_SHA2)
+    cpu_features->has_armsha2 = 1;
+#elif defined(_WIN32) && (defined(_M_ARM64) || defined(__aarch64__)) && \
+    defined(PF_ARM_V8_CRYPTO_INSTRUCTIONS_AVAILABLE)
+    cpu_features->has_armsha2 =
+        IsProcessorFeaturePresent(PF_ARM_V8_CRYPTO_INSTRUCTIONS_AVAILABLE) != 0;
+#elif defined(__APPLE__) && defined(CPU_TYPE_ARM64) && defined(CPU_SUBTYPE_ARM64E)
+    cpu_features->has_armsha2 = cpu_features->has_armcrypto; /* Apple CPUs have both or none */
+#elif defined(HAVE_ANDROID_GETCPUFEATURES) && defined(__aarch64__)
+    cpu_features->has_armsha2 =
+        (android_getCpuFeatures() & ANDROID_CPU_ARM64_FEATURE_SHA2) != 0x0;
+#elif (defined(__aarch64__) || defined(_M_ARM64)) && defined(AT_HWCAP)
+# ifdef HAVE_GETAUXVAL
+    cpu_features->has_armsha2 = (getauxval(AT_HWCAP) & (1L << 6)) != 0;
+# elif defined(HAVE_ELF_AUX_INFO)
+    {
+        unsigned long buf;
+        if (elf_aux_info(AT_HWCAP, (void *) &buf, (int) sizeof buf) == 0) {
+            cpu_features->has_armsha2 = (buf & (1L << 6)) != 0;
+        }
+    }
+# endif
+#elif defined(__arm__) && defined(AT_HWCAP2)
+# ifdef HAVE_GETAUXVAL
+    cpu_features->has_armsha2 = (getauxval(AT_HWCAP2) & (1L << 3)) != 0;
+# elif defined(HAVE_ELF_AUX_INFO)
+    {
+        unsigned long buf;
+        if (elf_aux_info(AT_HWCAP2, (void *) &buf, (int) sizeof buf) == 0) {
+            cpu_features->has_armsha2 = (buf & (1L << 3)) != 0;
+        }
+    }
+# endif
+#endif
+
     return 0;
 }
 
@@ -202,11 +244,17 @@ static int
 _sodium_runtime_intel_cpu_features(CPUFeatures * const cpu_features)
 {
     unsigned int cpu_info[4];
+    unsigned int cpu_info7[4] = { 0U, 0U, 0U, 0U };
+    unsigned int max_leaf;
     uint32_t     xcr0 = 0U;
 
     _cpuid(cpu_info, 0x0);
-    if (cpu_info[0] == 0U) {
+    max_leaf = cpu_info[0];
+    if (max_leaf == 0U) {
         return -1; /* LCOV_EXCL_LINE */
+    }
+    if (max_leaf >= 0x00000007) {
+        _cpuid(cpu_info7, 0x00000007);
     }
     _cpuid(cpu_info, 0x00000001);
 #ifdef HAVE_EMMINTRIN_H
@@ -275,9 +323,6 @@ _sodium_runtime_intel_cpu_features(CPUFeatures * const cpu_features)
     cpu_features->has_avx2 = 0;
 #ifdef HAVE_AVX2INTRIN_H
     if (cpu_features->has_avx) {
-        unsigned int cpu_info7[4];
-
-        _cpuid(cpu_info7, 0x00000007);
         cpu_features->has_avx2 = ((cpu_info7[1] & CPUID_EBX_AVX2) != 0x0);
     }
 #endif
@@ -285,9 +330,6 @@ _sodium_runtime_intel_cpu_features(CPUFeatures * const cpu_features)
     cpu_features->has_avx512f = 0;
 #ifdef HAVE_AVX512FINTRIN_H
     if (cpu_features->has_avx2) {
-        unsigned int cpu_info7[4];
-
-        _cpuid(cpu_info7, 0x00000007);
         /* LCOV_EXCL_START */
         if ((cpu_info7[1] & CPUID_EBX_AVX512F) == CPUID_EBX_AVX512F &&
             (xcr0 & (XCR0_OPMASK | XCR0_ZMM_HI256 | XCR0_HI16_ZMM))
@@ -304,6 +346,13 @@ _sodium_runtime_intel_cpu_features(CPUFeatures * const cpu_features)
 #else
     cpu_features->has_pclmul = 0;
     cpu_features->has_aesni  = 0;
+#endif
+
+    /* Not tied to AVX: some Atom CPUs have SHA but no AVX */
+#ifdef HAVE_SHAINTRIN_H
+    cpu_features->has_shani = ((cpu_info7[1] & CPUID_EBX_SHA) != 0x0);
+#else
+    cpu_features->has_shani  = 0;
 #endif
 
 #ifdef HAVE_RDRAND
@@ -337,6 +386,12 @@ int
 sodium_runtime_has_armcrypto(void)
 {
     return _cpu_features.has_armcrypto;
+}
+
+int
+sodium_runtime_has_armsha2(void)
+{
+    return _cpu_features.has_armsha2;
 }
 
 int
@@ -391,6 +446,12 @@ int
 sodium_runtime_has_aesni(void)
 {
     return _cpu_features.has_aesni;
+}
+
+int
+sodium_runtime_has_shani(void)
+{
+    return _cpu_features.has_shani;
 }
 
 int
