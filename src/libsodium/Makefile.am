@@ -76,6 +76,9 @@ libsodium_la_SOURCES = \
 	crypto_pqsign/mldsa44/pqsign_mldsa44.c \
 	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c \
 	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h \
+	crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.h \
 	crypto_pwhash/argon2/argon2-core.c \
 	crypto_pwhash/argon2/argon2-core.h \
 	crypto_pwhash/argon2/argon2-encoding.c \
@@ -140,6 +143,7 @@ libsodium_la_SOURCES = \
 	include/sodium/private/sse2_64_32.h \
 	include/sodium/private/softaes.h \
 	include/sodium/private/quirks.h \
+	include/sodium/private/sha256_transform.h \
 	randombytes/randombytes.c \
 	sodium/codecs.c \
 	sodium/core.c \

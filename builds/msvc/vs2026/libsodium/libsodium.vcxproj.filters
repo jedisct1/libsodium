@@ -192,6 +192,12 @@
     <ClCompile Include="..\..\..\..\src\libsodium\crypto_pqsign\mldsa44\ref\pqsign_mldsa44_ref.c">
       <Filter>crypto_pqsign\mldsa44\ref</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\libsodium\crypto_pqsign\slhdsa\pqsign_slhdsa_sha2128s.c">
+      <Filter>crypto_pqsign\slhdsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\libsodium\crypto_pqsign\slhdsa\ref\pqsign_slhdsa_sha2128s_ref.c">
+      <Filter>crypto_pqsign\slhdsa\ref</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\libsodium\crypto_shorthash\crypto_shorthash.c">
       <Filter>crypto_shorthash</Filter>
     </ClCompile>
@@ -611,6 +617,9 @@
     <ClInclude Include="..\..\..\..\src\libsodium\include\sodium\randombytes_sysrandom.h">
       <Filter>include\sodium</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\src\libsodium\include\sodium\crypto_pqsign_slhdsa_sha2128s.h">
+      <Filter>include\sodium</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\..\src\libsodium\include\sodium\crypto_xof_turboshake256.h">
       <Filter>include\sodium</Filter>
     </ClInclude>
@@ -728,6 +737,9 @@
     <ClInclude Include="..\..\..\..\src\libsodium\include\sodium\crypto_generichash_blake2b.h">
       <Filter>include\sodium</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\src\libsodium\include\sodium\private\sha256_transform.h">
+      <Filter>include\sodium\private</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\..\src\libsodium\include\sodium\private\ed25519_ref10.h">
       <Filter>include\sodium\private</Filter>
     </ClInclude>
@@ -811,6 +823,9 @@
     </ClInclude>
     <ClInclude Include="..\..\..\..\src\libsodium\crypto_pqsign\mldsa44\ref\pqsign_mldsa44_ref.h">
       <Filter>crypto_pqsign\mldsa44\ref</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\src\libsodium\crypto_pqsign\slhdsa\ref\pqsign_slhdsa_sha2128s_ref.h">
+      <Filter>crypto_pqsign\slhdsa\ref</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\src\libsodium\crypto_shorthash\siphash24\ref\shorthash_siphash_ref.h">
       <Filter>crypto_shorthash\siphash24\ref</Filter>
@@ -1215,6 +1230,12 @@
     </Filter>
     <Filter Include="crypto_pqsign\mldsa44\ref">
       <UniqueIdentifier>{0aa851df-6e68-3b03-9606-d71201e38252}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="crypto_pqsign\slhdsa">
+      <UniqueIdentifier>{a68e4a7d-c1e0-32fe-9bd2-6d4e9c25c011}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="crypto_pqsign\slhdsa\ref">
+      <UniqueIdentifier>{b71b42aa-00f2-3fe8-9d28-219ca6eff2e4}</UniqueIdentifier>
     </Filter>
     <Filter Include="crypto_pwhash">
       <UniqueIdentifier>{f54b65b6-71cf-3ab3-9c8c-f89c81846836}</UniqueIdentifier>

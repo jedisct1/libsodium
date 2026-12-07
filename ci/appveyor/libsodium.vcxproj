@@ -372,6 +372,8 @@
     <ClCompile Include="..\..\src\libsodium\crypto_kdf\hkdf\kdf_hkdf_sha512.c" />
     <ClCompile Include="..\..\src\libsodium\crypto_pqsign\mldsa44\pqsign_mldsa44.c" />
     <ClCompile Include="..\..\src\libsodium\crypto_pqsign\mldsa44\ref\pqsign_mldsa44_ref.c" />
+    <ClCompile Include="..\..\src\libsodium\crypto_pqsign\slhdsa\pqsign_slhdsa_sha2128s.c" />
+    <ClCompile Include="..\..\src\libsodium\crypto_pqsign\slhdsa\ref\pqsign_slhdsa_sha2128s_ref.c" />
     <ClCompile Include="..\..\src\libsodium\crypto_shorthash\crypto_shorthash.c" />
     <ClCompile Include="..\..\src\libsodium\crypto_shorthash\siphash24\shorthash_siphash24.c" />
     <ClCompile Include="..\..\src\libsodium\crypto_shorthash\siphash24\shorthash_siphashx24.c" />
@@ -513,6 +515,7 @@
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_aead_aegis128l.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_aead_chacha20poly1305.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\randombytes_sysrandom.h" />
+    <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_pqsign_slhdsa_sha2128s.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_xof_turboshake256.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\runtime.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_stream_salsa208.h" />
@@ -552,6 +555,7 @@
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_ipcrypt.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_box_curve25519xsalsa20poly1305.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\crypto_generichash_blake2b.h" />
+    <ClInclude Include="..\..\src\libsodium\include\sodium\private\sha256_transform.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\private\ed25519_ref10.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\private\softaes.h" />
     <ClInclude Include="..\..\src\libsodium\include\sodium\private\quirks.h" />
@@ -580,6 +584,7 @@
     <ClInclude Include="..\..\src\libsodium\crypto_xof\turboshake256\ref\turboshake256_ref.h" />
     <ClInclude Include="..\..\src\libsodium\crypto_xof\turboshake128\ref\turboshake128_ref.h" />
     <ClInclude Include="..\..\src\libsodium\crypto_pqsign\mldsa44\ref\pqsign_mldsa44_ref.h" />
+    <ClInclude Include="..\..\src\libsodium\crypto_pqsign\slhdsa\ref\pqsign_slhdsa_sha2128s_ref.h" />
     <ClInclude Include="..\..\src\libsodium\crypto_shorthash\siphash24\ref\shorthash_siphash_ref.h" />
     <ClInclude Include="..\..\src\libsodium\crypto_scalarmult\curve25519\scalarmult_curve25519.h" />
     <ClInclude Include="..\..\src\libsodium\crypto_scalarmult\curve25519\sandy2x\consts_namespace.h" />

@@ -40,6 +40,7 @@ SODIUM_EXPORT = \
 	sodium/crypto_onetimeauth.h \
 	sodium/crypto_onetimeauth_poly1305.h \
 	sodium/crypto_pqsign_mldsa44.h \
+	sodium/crypto_pqsign_slhdsa_sha2128s.h \
 	sodium/crypto_pwhash.h \
 	sodium/crypto_pwhash_argon2i.h \
 	sodium/crypto_pwhash_argon2id.h \
