@@ -71,6 +71,9 @@ libsodium_la_SOURCES = \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna32.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna64.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna.c \
+	crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c \
+	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.h \
 	crypto_pwhash/argon2/argon2-core.c \
 	crypto_pwhash/argon2/argon2-core.h \
 	crypto_pwhash/argon2/argon2-encoding.c \
@@ -133,6 +136,7 @@ libsodium_la_SOURCES = \
 	include/sodium/private/implementations.h \
 	include/sodium/private/mutex.h \
 	include/sodium/private/quirks.h \
+	include/sodium/private/sha256_transform.h \
 	include/sodium/private/sse2_64_32.h \
 	include/sodium/private/softaes.h \
 	randombytes/randombytes.c \
