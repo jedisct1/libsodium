@@ -98,6 +98,8 @@
 #define sc25519_mul _sodium_sc25519_mul
 #define sc25519_muladd _sodium_sc25519_muladd
 #define sc25519_reduce _sodium_sc25519_reduce
+#define sha256_transform_armsha2 _sodium_sha256_transform_armsha2
+#define sha256_transform_shani _sodium_sha256_transform_shani
 #define shake128_ref _sodium_shake128_ref
 #define shake128_ref_init _sodium_shake128_ref_init
 #define shake128_ref_init_with_domain _sodium_shake128_ref_init_with_domain

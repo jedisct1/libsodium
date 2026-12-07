@@ -428,11 +428,14 @@ AS_IF([test "x$EMSCRIPTEN" = "x"], [
       #ifndef __ARM_FEATURE_AES
       #  define __ARM_FEATURE_AES 1
       #endif
+      #ifndef __ARM_FEATURE_SHA2
+      #  define __ARM_FEATURE_SHA2 1
+      #endif
 
       #include <arm_neon.h>
 
       #ifdef __clang__
-      #  pragma clang attribute push(__attribute__((target("neon,crypto,aes"))), apply_to = function)
+      #  pragma clang attribute push(__attribute__((target("neon,crypto,aes,sha2"))), apply_to = function)
       #elif defined(__GNUC__)
       #  pragma GCC target("+simd+crypto")
       #endif
@@ -440,6 +443,7 @@ AS_IF([test "x$EMSCRIPTEN" = "x"], [
       int64x2_t x = { 0, 0 };
       vaeseq_u8(vmovq_n_u8(0), vmovq_n_u8(0));
       vmull_high_p64(vreinterpretq_p64_s64(x), vreinterpretq_p64_s64(x));
+      vsha256hq_u32(vmovq_n_u32(0), vmovq_n_u32(0), vmovq_n_u32(0));
 
       #ifdef __clang__
       #  pragma clang attribute pop
@@ -458,7 +462,7 @@ AS_IF([test "x$EMSCRIPTEN" = "x"], [
           AC_MSG_CHECKING(for ARM crypto instructions set with -march=armv8-a+crypto+aes)
           AC_LINK_IFELSE([AC_LANG_PROGRAM([[
             #ifdef __clang__
-            #  pragma clang attribute push(__attribute__((target("neon,crypto,aes"))), apply_to = function)
+            #  pragma clang attribute push(__attribute__((target("neon,crypto,aes,sha2"))), apply_to = function)
             #elif defined(__GNUC__)
             #  pragma GCC target("+simd+crypto")
             #endif
@@ -468,12 +472,16 @@ AS_IF([test "x$EMSCRIPTEN" = "x"], [
             #ifndef __ARM_FEATURE_AES
             #  define __ARM_FEATURE_AES 1
             #endif
+            #ifndef __ARM_FEATURE_SHA2
+            #  define __ARM_FEATURE_SHA2 1
+            #endif
 
             #include <arm_neon.h>
           ]], [[
             int64x2_t x = { 0, 0 };
             vaeseq_u8(vmovq_n_u8(0), vmovq_n_u8(0));
             vmull_high_p64(vreinterpretq_p64_s64(x), vreinterpretq_p64_s64(x));
+            vsha256hq_u32(vmovq_n_u32(0), vmovq_n_u32(0), vmovq_n_u32(0));
 
             #ifdef __clang__
             #  pragma clang attribute pop
@@ -653,6 +661,20 @@ __m512i y = _mm512_permutexvar_epi64(_mm512_setr_epi64(0, 1, 4, 5, 2, 3, 6, 7), 
   CFLAGS="$oldcflags"
 
   oldcflags="$CFLAGS"
+  AX_CHECK_COMPILE_FLAG([-msha], [CFLAGS="$CFLAGS -msha"])
+  AC_MSG_CHECKING(for SHA instructions set)
+  AC_LINK_IFELSE([AC_LANG_PROGRAM([[
+#pragma GCC target("sha")
+#include <immintrin.h>
+]], [[ __m128i x = _mm_sha256rnds2_epu32(_mm_setzero_si128(), _mm_setzero_si128(), _mm_setzero_si128()); ]])],
+    [AC_MSG_RESULT(yes)
+     AC_DEFINE([HAVE_SHAINTRIN_H], [1], [SHA extensions are available])
+     AX_CHECK_COMPILE_FLAG([-msha], [CFLAGS_SHANI="-msha"])
+     ],
+    [AC_MSG_RESULT(no)])
+  CFLAGS="$oldcflags"
+
+  oldcflags="$CFLAGS"
   AX_CHECK_COMPILE_FLAG([-mrdrnd], [CFLAGS="$CFLAGS -mrdrnd"])
   AC_MSG_CHECKING(for RDRAND)
   AC_LINK_IFELSE([AC_LANG_PROGRAM([[
@@ -679,6 +701,7 @@ AC_SUBST(CFLAGS_AVX2)
 AC_SUBST(CFLAGS_AVX512F)
 AC_SUBST(CFLAGS_AESNI)
 AC_SUBST(CFLAGS_PCLMUL)
+AC_SUBST(CFLAGS_SHANI)
 AC_SUBST(CFLAGS_RDRAND)
 
 AC_CHECK_HEADERS([sys/mman.h sys/param.h sys/random.h intrin.h sys/auxv.h])

@@ -753,12 +753,14 @@ _sodium_munlock 0 0
 _sodium_pad 1 1
 _sodium_runtime_has_aesni 0 0
 _sodium_runtime_has_armcrypto 0 0
+_sodium_runtime_has_armsha2 0 0
 _sodium_runtime_has_avx 0 0
 _sodium_runtime_has_avx2 0 0
 _sodium_runtime_has_avx512f 0 0
 _sodium_runtime_has_neon 0 0
 _sodium_runtime_has_pclmul 0 0
 _sodium_runtime_has_rdrand 0 0
+_sodium_runtime_has_shani 0 0
 _sodium_runtime_has_sse2 0 0
 _sodium_runtime_has_sse3 0 0
 _sodium_runtime_has_sse41 0 0

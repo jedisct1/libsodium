@@ -801,6 +801,8 @@ sc25519_is_canonical
 sc25519_mul
 sc25519_muladd
 sc25519_reduce
+sha256_transform_armsha2
+sha256_transform_shani
 shake128_ref
 shake128_ref_init
 shake128_ref_init_with_domain
@@ -842,12 +844,14 @@ sodium_munlock
 sodium_pad
 sodium_runtime_has_aesni
 sodium_runtime_has_armcrypto
+sodium_runtime_has_armsha2
 sodium_runtime_has_avx
 sodium_runtime_has_avx2
 sodium_runtime_has_avx512f
 sodium_runtime_has_neon
 sodium_runtime_has_pclmul
 sodium_runtime_has_rdrand
+sodium_runtime_has_shani
 sodium_runtime_has_sse2
 sodium_runtime_has_sse3
 sodium_runtime_has_sse41

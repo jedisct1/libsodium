@@ -151,6 +151,7 @@ fn initLibConfig(b: *std.Build, target: std.Build.ResolvedTarget, lib: *Compile)
             lib.root_module.addCMacro("HAVE_AVX2INTRIN_H", "1");
             lib.root_module.addCMacro("HAVE_AVX512FINTRIN_H", "1");
             lib.root_module.addCMacro("HAVE_WMMINTRIN_H", "1");
+            lib.root_module.addCMacro("HAVE_SHAINTRIN_H", "1");
             lib.root_module.addCMacro("HAVE_RDRAND", "1");
         },
         .aarch64, .aarch64_be => {

@@ -375,6 +375,12 @@
     <ClCompile Include="..\..\..\..\src\libsodium\crypto_hash\sha256\hash_sha256.c">
       <Filter>crypto_hash\sha256</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\src\libsodium\crypto_hash\sha256\shani\hash_sha256_shani.c">
+      <Filter>crypto_hash\sha256\shani</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\libsodium\crypto_hash\sha256\armsha2\hash_sha256_armsha2.c">
+      <Filter>crypto_hash\sha256\armsha2</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\..\src\libsodium\crypto_hash\sha256\cp\hash_sha256_cp.c">
       <Filter>crypto_hash\sha256\cp</Filter>
     </ClCompile>
@@ -962,6 +968,12 @@
     <ClInclude Include="..\..\..\..\src\libsodium\crypto_stream\salsa20\xmm6\salsa20_xmm6.h">
       <Filter>crypto_stream\salsa20\xmm6</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\src\libsodium\crypto_hash\sha256\shani\hash_sha256_shani.h">
+      <Filter>crypto_hash\sha256\shani</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\src\libsodium\crypto_hash\sha256\armsha2\hash_sha256_armsha2.h">
+      <Filter>crypto_hash\sha256\armsha2</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\..\..\src\libsodium\crypto_aead\aegis128l\aegis128l_armcrypto.h">
       <Filter>crypto_aead\aegis128l</Filter>
     </ClInclude>
@@ -1135,8 +1147,14 @@
     <Filter Include="crypto_hash\sha256">
       <UniqueIdentifier>{722ef422-8c03-3008-ba2a-3a7e91c6647c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="crypto_hash\sha256\armsha2">
+      <UniqueIdentifier>{96cbd2c7-88f6-38b4-b51e-61a9da3137dd}</UniqueIdentifier>
+    </Filter>
     <Filter Include="crypto_hash\sha256\cp">
       <UniqueIdentifier>{8c7d8b62-7b4f-3eb9-85b7-18e8d925be14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="crypto_hash\sha256\shani">
+      <UniqueIdentifier>{da639ad6-6bcb-37df-b889-b467c9570182}</UniqueIdentifier>
     </Filter>
     <Filter Include="crypto_hash\sha3">
       <UniqueIdentifier>{6df763e3-9707-3014-8cfe-2f9a8a83a872}</UniqueIdentifier>
