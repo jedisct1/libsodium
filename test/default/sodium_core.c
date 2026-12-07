@@ -20,6 +20,7 @@ main(void)
 
     (void) sodium_runtime_has_neon();
     (void) sodium_runtime_has_armcrypto();
+    (void) sodium_runtime_has_armsha2();
     (void) sodium_runtime_has_sse2();
     (void) sodium_runtime_has_sse3();
     (void) sodium_runtime_has_ssse3();
@@ -29,6 +30,7 @@ main(void)
     (void) sodium_runtime_has_avx512f();
     (void) sodium_runtime_has_pclmul();
     (void) sodium_runtime_has_aesni();
+    (void) sodium_runtime_has_shani();
     (void) sodium_runtime_has_rdrand();
 
     sodium_set_misuse_handler(misuse_handler);

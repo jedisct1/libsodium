@@ -658,6 +658,7 @@ HAVE_AMD64_ASM_V
 HAVE_AMD64_ASM_FALSE
 HAVE_AMD64_ASM_TRUE
 CFLAGS_RDRAND
+CFLAGS_SHANI
 CFLAGS_PCLMUL
 CFLAGS_AESNI
 CFLAGS_AVX512F
@@ -20446,11 +20447,14 @@ printf %s "checking for ARM crypto instructions set... " >&6; }
       #ifndef __ARM_FEATURE_AES
       #  define __ARM_FEATURE_AES 1
       #endif
+      #ifndef __ARM_FEATURE_SHA2
+      #  define __ARM_FEATURE_SHA2 1
+      #endif
 
       #include <arm_neon.h>
 
       #ifdef __clang__
-      #  pragma clang attribute push(__attribute__((target("neon,crypto,aes"))), apply_to = function)
+      #  pragma clang attribute push(__attribute__((target("neon,crypto,aes,sha2"))), apply_to = function)
       #elif defined(__GNUC__)
       #  pragma GCC target("+simd+crypto")
       #endif
@@ -20462,6 +20466,7 @@ main (void)
       int64x2_t x = { 0, 0 };
       vaeseq_u8(vmovq_n_u8(0), vmovq_n_u8(0));
       vmull_high_p64(vreinterpretq_p64_s64(x), vreinterpretq_p64_s64(x));
+      vsha256hq_u32(vmovq_n_u32(0), vmovq_n_u32(0), vmovq_n_u32(0));
 
       #ifdef __clang__
       #  pragma clang attribute pop
@@ -20529,7 +20534,7 @@ printf %s "checking for ARM crypto instructions set with -march=armv8-a+crypto+a
 /* end confdefs.h.  */
 
             #ifdef __clang__
-            #  pragma clang attribute push(__attribute__((target("neon,crypto,aes"))), apply_to = function)
+            #  pragma clang attribute push(__attribute__((target("neon,crypto,aes,sha2"))), apply_to = function)
             #elif defined(__GNUC__)
             #  pragma GCC target("+simd+crypto")
             #endif
@@ -20538,6 +20543,9 @@ printf %s "checking for ARM crypto instructions set with -march=armv8-a+crypto+a
             #endif
             #ifndef __ARM_FEATURE_AES
             #  define __ARM_FEATURE_AES 1
+            #endif
+            #ifndef __ARM_FEATURE_SHA2
+            #  define __ARM_FEATURE_SHA2 1
             #endif
 
             #include <arm_neon.h>
@@ -20549,6 +20557,7 @@ main (void)
             int64x2_t x = { 0, 0 };
             vaeseq_u8(vmovq_n_u8(0), vmovq_n_u8(0));
             vmull_high_p64(vreinterpretq_p64_s64(x), vreinterpretq_p64_s64(x));
+            vsha256hq_u32(vmovq_n_u32(0), vmovq_n_u32(0), vmovq_n_u32(0));
 
             #ifdef __clang__
             #  pragma clang attribute pop
@@ -21858,6 +21867,126 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
   CFLAGS="$oldcflags"
 
   oldcflags="$CFLAGS"
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether C compiler accepts -msha" >&5
+printf %s "checking whether C compiler accepts -msha... " >&6; }
+if test ${ax_cv_check_cflags___msha+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  ax_check_save_flags=$CFLAGS
+  CFLAGS="$CFLAGS  -msha"
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <time.h>
+int
+main (void)
+{
+time_t x; int fodder = 0; if (fodder > -1000 && time(&x)) return (int) x
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_link "$LINENO"
+then :
+  ax_cv_check_cflags___msha=yes
+else case e in #(
+  e) ax_cv_check_cflags___msha=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam \
+    conftest$ac_exeext conftest.$ac_ext
+  CFLAGS=$ax_check_save_flags ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $ax_cv_check_cflags___msha" >&5
+printf '%s\n' "$ax_cv_check_cflags___msha" >&6; }
+if test "x$ax_cv_check_cflags___msha" = xyes
+then :
+  CFLAGS="$CFLAGS -msha"
+else case e in #(
+  e) : ;;
+esac
+fi
+
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for SHA instructions set" >&5
+printf %s "checking for SHA instructions set... " >&6; }
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#pragma GCC target("sha")
+#include <immintrin.h>
+
+int
+main (void)
+{
+ __m128i x = _mm_sha256rnds2_epu32(_mm_setzero_si128(), _mm_setzero_si128(), _mm_setzero_si128());
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_link "$LINENO"
+then :
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: yes" >&5
+printf '%s\n' "yes" >&6; }
+
+printf '%s\n' "#define HAVE_SHAINTRIN_H 1" >>confdefs.h
+
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether C compiler accepts -msha" >&5
+printf %s "checking whether C compiler accepts -msha... " >&6; }
+if test ${ax_cv_check_cflags___msha+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+  ax_check_save_flags=$CFLAGS
+  CFLAGS="$CFLAGS  -msha"
+  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <time.h>
+int
+main (void)
+{
+time_t x; int fodder = 0; if (fodder > -1000 && time(&x)) return (int) x
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_link "$LINENO"
+then :
+  ax_cv_check_cflags___msha=yes
+else case e in #(
+  e) ax_cv_check_cflags___msha=no ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam \
+    conftest$ac_exeext conftest.$ac_ext
+  CFLAGS=$ax_check_save_flags ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $ax_cv_check_cflags___msha" >&5
+printf '%s\n' "$ax_cv_check_cflags___msha" >&6; }
+if test "x$ax_cv_check_cflags___msha" = xyes
+then :
+  CFLAGS_SHANI="-msha"
+else case e in #(
+  e) : ;;
+esac
+fi
+
+
+else case e in #(
+  e) { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf '%s\n' "no" >&6; } ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam \
+    conftest$ac_exeext conftest.$ac_ext
+  CFLAGS="$oldcflags"
+
+  oldcflags="$CFLAGS"
   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether C compiler accepts -mrdrnd" >&5
 printf %s "checking whether C compiler accepts -mrdrnd... " >&6; }
 if test ${ax_cv_check_cflags___mrdrnd+y}
@@ -21979,6 +22108,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
 
 
 fi
+
 
 
 

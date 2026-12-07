@@ -237,6 +237,7 @@ am_libarmcrypto_la_OBJECTS =  \
 	crypto_aead/aegis128l/libarmcrypto_la-aegis128l_armcrypto.lo \
 	crypto_aead/aegis256/libarmcrypto_la-aegis256_armcrypto.lo \
 	crypto_aead/aes256gcm/armcrypto/libarmcrypto_la-aead_aes256gcm_armcrypto.lo \
+	crypto_hash/sha256/armsha2/libarmcrypto_la-hash_sha256_armsha2.lo \
 	crypto_ipcrypt/libarmcrypto_la-ipcrypt_armcrypto.lo \
 	crypto_pwhash/argon2/libarmcrypto_la-argon2-fill-block-neon.lo
 libarmcrypto_la_OBJECTS = $(am_libarmcrypto_la_OBJECTS)
@@ -268,6 +269,13 @@ librdrand_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
 	$(librdrand_la_LDFLAGS) $(LDFLAGS) -o $@
 @EMSCRIPTEN_FALSE@am_librdrand_la_rpath =
+libshani_la_LIBADD =
+am_libshani_la_OBJECTS =  \
+	crypto_hash/sha256/shani/libshani_la-hash_sha256_shani.lo
+libshani_la_OBJECTS = $(am_libshani_la_OBJECTS)
+libshani_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
+	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
+	$(libshani_la_LDFLAGS) $(LDFLAGS) -o $@
 am__libsodium_la_SOURCES_DIST =  \
 	crypto_aead/aegis128l/aead_aegis128l.c \
 	crypto_aead/aegis128l/aegis128l_common.h \
@@ -601,8 +609,8 @@ libssse3_la_OBJECTS = $(am_libssse3_la_OBJECTS)
 libssse3_la_LINK = $(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) \
 	$(LIBTOOLFLAGS) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
 	$(libssse3_la_LDFLAGS) $(LDFLAGS) -o $@
-libsodium_la_DEPENDENCIES = libaesni.la libarmcrypto.la libsse2.la \
-	libssse3.la libsse41.la libavx2.la libavx512f.la \
+libsodium_la_DEPENDENCIES = libaesni.la libarmcrypto.la libshani.la \
+	libsse2.la libssse3.la libsse41.la libavx2.la libavx512f.la \
 	$(am__append_8)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -663,7 +671,9 @@ am__depfiles_remade = crypto_aead/aegis128l/$(DEPDIR)/libaesni_la-aegis128l_aesn
 	crypto_generichash/blake2b/ref/$(DEPDIR)/libssse3_la-blake2b-compress-ssse3.Plo \
 	crypto_hash/$(DEPDIR)/libsodium_la-crypto_hash.Plo \
 	crypto_hash/sha256/$(DEPDIR)/libsodium_la-hash_sha256.Plo \
+	crypto_hash/sha256/armsha2/$(DEPDIR)/libarmcrypto_la-hash_sha256_armsha2.Plo \
 	crypto_hash/sha256/cp/$(DEPDIR)/libsodium_la-hash_sha256_cp.Plo \
+	crypto_hash/sha256/shani/$(DEPDIR)/libshani_la-hash_sha256_shani.Plo \
 	crypto_hash/sha3/$(DEPDIR)/libsodium_la-hash_sha3.Plo \
 	crypto_hash/sha512/$(DEPDIR)/libsodium_la-hash_sha512.Plo \
 	crypto_hash/sha512/cp/$(DEPDIR)/libsodium_la-hash_sha512_cp.Plo \
@@ -796,12 +806,13 @@ am__v_CCLD_0 = @echo "  CCLD    " $@;
 am__v_CCLD_1 = 
 SOURCES = $(libaesni_la_SOURCES) $(libarmcrypto_la_SOURCES) \
 	$(libavx2_la_SOURCES) $(libavx512f_la_SOURCES) \
-	$(librdrand_la_SOURCES) $(libsodium_la_SOURCES) \
-	$(libsse2_la_SOURCES) $(libsse41_la_SOURCES) \
-	$(libssse3_la_SOURCES)
+	$(librdrand_la_SOURCES) $(libshani_la_SOURCES) \
+	$(libsodium_la_SOURCES) $(libsse2_la_SOURCES) \
+	$(libsse41_la_SOURCES) $(libssse3_la_SOURCES)
 DIST_SOURCES = $(libaesni_la_SOURCES) $(libarmcrypto_la_SOURCES) \
 	$(libavx2_la_SOURCES) $(libavx512f_la_SOURCES) \
-	$(librdrand_la_SOURCES) $(am__libsodium_la_SOURCES_DIST) \
+	$(librdrand_la_SOURCES) $(libshani_la_SOURCES) \
+	$(am__libsodium_la_SOURCES_DIST) \
 	$(am__libsse2_la_SOURCES_DIST) $(libsse41_la_SOURCES) \
 	$(libssse3_la_SOURCES)
 RECURSIVE_TARGETS = all-recursive check-recursive cscopelist-recursive \
@@ -899,6 +910,7 @@ CFLAGS_AVX512F = @CFLAGS_AVX512F@
 CFLAGS_MMX = @CFLAGS_MMX@
 CFLAGS_PCLMUL = @CFLAGS_PCLMUL@
 CFLAGS_RDRAND = @CFLAGS_RDRAND@
+CFLAGS_SHANI = @CFLAGS_SHANI@
 CFLAGS_SSE2 = @CFLAGS_SSE2@
 CFLAGS_SSE3 = @CFLAGS_SSE3@
 CFLAGS_SSE41 = @CFLAGS_SSE41@
@@ -1197,11 +1209,11 @@ libsodium_la_CPPFLAGS = \
 SUBDIRS = \
 	include
 
-libsodium_la_LIBADD = libaesni.la libarmcrypto.la libsse2.la \
-	libssse3.la libsse41.la libavx2.la libavx512f.la \
+libsodium_la_LIBADD = libaesni.la libarmcrypto.la libshani.la \
+	libsse2.la libssse3.la libsse41.la libavx2.la libavx512f.la \
 	$(am__append_8)
-noinst_LTLIBRARIES = libaesni.la libarmcrypto.la libsse2.la \
-	libssse3.la libsse41.la libavx2.la libavx512f.la \
+noinst_LTLIBRARIES = libaesni.la libarmcrypto.la libshani.la \
+	libsse2.la libssse3.la libsse41.la libavx2.la libavx512f.la \
 	$(am__append_9)
 librdrand_la_LDFLAGS = $(libsodium_la_LDFLAGS)
 librdrand_la_CPPFLAGS = $(libsodium_la_CPPFLAGS) \
@@ -1220,6 +1232,8 @@ libarmcrypto_la_SOURCES = \
 	crypto_aead/aegis256/aegis256_armcrypto.c \
 	crypto_aead/aegis256/aegis256_armcrypto.h \
 	crypto_aead/aes256gcm/armcrypto/aead_aes256gcm_armcrypto.c \
+	crypto_hash/sha256/armsha2/hash_sha256_armsha2.c \
+	crypto_hash/sha256/armsha2/hash_sha256_armsha2.h \
 	crypto_ipcrypt/ipcrypt_armcrypto.c \
 	crypto_ipcrypt/ipcrypt_armcrypto.h \
 	crypto_pwhash/argon2/argon2-fill-block-neon.c \
@@ -1237,6 +1251,14 @@ libaesni_la_SOURCES = \
 	crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c \
 	crypto_ipcrypt/ipcrypt_aesni.c \
 	crypto_ipcrypt/ipcrypt_aesni.h
+
+libshani_la_LDFLAGS = $(libsodium_la_LDFLAGS)
+libshani_la_CPPFLAGS = $(libsodium_la_CPPFLAGS) \
+	@CFLAGS_SSE2@ @CFLAGS_SSSE3@ @CFLAGS_SHANI@
+
+libshani_la_SOURCES = \
+	crypto_hash/sha256/shani/hash_sha256_shani.c \
+	crypto_hash/sha256/shani/hash_sha256_shani.h
 
 libsse2_la_LDFLAGS = $(libsodium_la_LDFLAGS)
 libsse2_la_CPPFLAGS = $(libsodium_la_CPPFLAGS) \
@@ -1430,6 +1452,15 @@ crypto_aead/aes256gcm/armcrypto/$(DEPDIR)/$(am__dirstamp):
 crypto_aead/aes256gcm/armcrypto/libarmcrypto_la-aead_aes256gcm_armcrypto.lo:  \
 	crypto_aead/aes256gcm/armcrypto/$(am__dirstamp) \
 	crypto_aead/aes256gcm/armcrypto/$(DEPDIR)/$(am__dirstamp)
+crypto_hash/sha256/armsha2/$(am__dirstamp):
+	@$(MKDIR_P) crypto_hash/sha256/armsha2
+	@: >>crypto_hash/sha256/armsha2/$(am__dirstamp)
+crypto_hash/sha256/armsha2/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) crypto_hash/sha256/armsha2/$(DEPDIR)
+	@: >>crypto_hash/sha256/armsha2/$(DEPDIR)/$(am__dirstamp)
+crypto_hash/sha256/armsha2/libarmcrypto_la-hash_sha256_armsha2.lo:  \
+	crypto_hash/sha256/armsha2/$(am__dirstamp) \
+	crypto_hash/sha256/armsha2/$(DEPDIR)/$(am__dirstamp)
 crypto_ipcrypt/libarmcrypto_la-ipcrypt_armcrypto.lo:  \
 	crypto_ipcrypt/$(am__dirstamp) \
 	crypto_ipcrypt/$(DEPDIR)/$(am__dirstamp)
@@ -1502,6 +1533,18 @@ randombytes/internal/librdrand_la-randombytes_internal_random.lo:  \
 
 librdrand.la: $(librdrand_la_OBJECTS) $(librdrand_la_DEPENDENCIES) $(EXTRA_librdrand_la_DEPENDENCIES) 
 	$(AM_JOBSERVER)$(AM_V_CCLD)$(librdrand_la_LINK) $(am_librdrand_la_rpath) $(librdrand_la_OBJECTS) $(librdrand_la_LIBADD) $(LIBS)
+crypto_hash/sha256/shani/$(am__dirstamp):
+	@$(MKDIR_P) crypto_hash/sha256/shani
+	@: >>crypto_hash/sha256/shani/$(am__dirstamp)
+crypto_hash/sha256/shani/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) crypto_hash/sha256/shani/$(DEPDIR)
+	@: >>crypto_hash/sha256/shani/$(DEPDIR)/$(am__dirstamp)
+crypto_hash/sha256/shani/libshani_la-hash_sha256_shani.lo:  \
+	crypto_hash/sha256/shani/$(am__dirstamp) \
+	crypto_hash/sha256/shani/$(DEPDIR)/$(am__dirstamp)
+
+libshani.la: $(libshani_la_OBJECTS) $(libshani_la_DEPENDENCIES) $(EXTRA_libshani_la_DEPENDENCIES) 
+	$(AM_JOBSERVER)$(AM_V_CCLD)$(libshani_la_LINK)  $(libshani_la_OBJECTS) $(libshani_la_LIBADD) $(LIBS)
 crypto_aead/aegis128l/libsodium_la-aead_aegis128l.lo:  \
 	crypto_aead/aegis128l/$(am__dirstamp) \
 	crypto_aead/aegis128l/$(DEPDIR)/$(am__dirstamp)
@@ -2449,8 +2492,12 @@ mostlyclean-compile:
 	-rm -f crypto_hash/*.lo
 	-rm -f crypto_hash/sha256/*.$(OBJEXT)
 	-rm -f crypto_hash/sha256/*.lo
+	-rm -f crypto_hash/sha256/armsha2/*.$(OBJEXT)
+	-rm -f crypto_hash/sha256/armsha2/*.lo
 	-rm -f crypto_hash/sha256/cp/*.$(OBJEXT)
 	-rm -f crypto_hash/sha256/cp/*.lo
+	-rm -f crypto_hash/sha256/shani/*.$(OBJEXT)
+	-rm -f crypto_hash/sha256/shani/*.lo
 	-rm -f crypto_hash/sha3/*.$(OBJEXT)
 	-rm -f crypto_hash/sha3/*.lo
 	-rm -f crypto_hash/sha512/*.$(OBJEXT)
@@ -2627,7 +2674,9 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_generichash/blake2b/ref/$(DEPDIR)/libssse3_la-blake2b-compress-ssse3.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/$(DEPDIR)/libsodium_la-crypto_hash.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/sha256/$(DEPDIR)/libsodium_la-hash_sha256.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/sha256/armsha2/$(DEPDIR)/libarmcrypto_la-hash_sha256_armsha2.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/sha256/cp/$(DEPDIR)/libsodium_la-hash_sha256_cp.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/sha256/shani/$(DEPDIR)/libshani_la-hash_sha256_shani.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/sha3/$(DEPDIR)/libsodium_la-hash_sha3.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/sha512/$(DEPDIR)/libsodium_la-hash_sha512.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@crypto_hash/sha512/cp/$(DEPDIR)/libsodium_la-hash_sha512_cp.Plo@am__quote@ # am--include-marker
@@ -2846,6 +2895,13 @@ crypto_aead/aes256gcm/armcrypto/libarmcrypto_la-aead_aes256gcm_armcrypto.lo: cry
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarmcrypto_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crypto_aead/aes256gcm/armcrypto/libarmcrypto_la-aead_aes256gcm_armcrypto.lo `test -f 'crypto_aead/aes256gcm/armcrypto/aead_aes256gcm_armcrypto.c' || echo '$(srcdir)/'`crypto_aead/aes256gcm/armcrypto/aead_aes256gcm_armcrypto.c
 
+crypto_hash/sha256/armsha2/libarmcrypto_la-hash_sha256_armsha2.lo: crypto_hash/sha256/armsha2/hash_sha256_armsha2.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarmcrypto_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crypto_hash/sha256/armsha2/libarmcrypto_la-hash_sha256_armsha2.lo -MD -MP -MF crypto_hash/sha256/armsha2/$(DEPDIR)/libarmcrypto_la-hash_sha256_armsha2.Tpo -c -o crypto_hash/sha256/armsha2/libarmcrypto_la-hash_sha256_armsha2.lo `test -f 'crypto_hash/sha256/armsha2/hash_sha256_armsha2.c' || echo '$(srcdir)/'`crypto_hash/sha256/armsha2/hash_sha256_armsha2.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crypto_hash/sha256/armsha2/$(DEPDIR)/libarmcrypto_la-hash_sha256_armsha2.Tpo crypto_hash/sha256/armsha2/$(DEPDIR)/libarmcrypto_la-hash_sha256_armsha2.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='crypto_hash/sha256/armsha2/hash_sha256_armsha2.c' object='crypto_hash/sha256/armsha2/libarmcrypto_la-hash_sha256_armsha2.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarmcrypto_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crypto_hash/sha256/armsha2/libarmcrypto_la-hash_sha256_armsha2.lo `test -f 'crypto_hash/sha256/armsha2/hash_sha256_armsha2.c' || echo '$(srcdir)/'`crypto_hash/sha256/armsha2/hash_sha256_armsha2.c
+
 crypto_ipcrypt/libarmcrypto_la-ipcrypt_armcrypto.lo: crypto_ipcrypt/ipcrypt_armcrypto.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarmcrypto_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crypto_ipcrypt/libarmcrypto_la-ipcrypt_armcrypto.lo -MD -MP -MF crypto_ipcrypt/$(DEPDIR)/libarmcrypto_la-ipcrypt_armcrypto.Tpo -c -o crypto_ipcrypt/libarmcrypto_la-ipcrypt_armcrypto.lo `test -f 'crypto_ipcrypt/ipcrypt_armcrypto.c' || echo '$(srcdir)/'`crypto_ipcrypt/ipcrypt_armcrypto.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crypto_ipcrypt/$(DEPDIR)/libarmcrypto_la-ipcrypt_armcrypto.Tpo crypto_ipcrypt/$(DEPDIR)/libarmcrypto_la-ipcrypt_armcrypto.Plo
@@ -2915,6 +2971,13 @@ randombytes/internal/librdrand_la-randombytes_internal_random.lo: randombytes/in
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='randombytes/internal/randombytes_internal_random.c' object='randombytes/internal/librdrand_la-randombytes_internal_random.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(librdrand_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o randombytes/internal/librdrand_la-randombytes_internal_random.lo `test -f 'randombytes/internal/randombytes_internal_random.c' || echo '$(srcdir)/'`randombytes/internal/randombytes_internal_random.c
+
+crypto_hash/sha256/shani/libshani_la-hash_sha256_shani.lo: crypto_hash/sha256/shani/hash_sha256_shani.c
+@am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshani_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crypto_hash/sha256/shani/libshani_la-hash_sha256_shani.lo -MD -MP -MF crypto_hash/sha256/shani/$(DEPDIR)/libshani_la-hash_sha256_shani.Tpo -c -o crypto_hash/sha256/shani/libshani_la-hash_sha256_shani.lo `test -f 'crypto_hash/sha256/shani/hash_sha256_shani.c' || echo '$(srcdir)/'`crypto_hash/sha256/shani/hash_sha256_shani.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) crypto_hash/sha256/shani/$(DEPDIR)/libshani_la-hash_sha256_shani.Tpo crypto_hash/sha256/shani/$(DEPDIR)/libshani_la-hash_sha256_shani.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_JOBSERVER)$(AM_V_CC)source='crypto_hash/sha256/shani/hash_sha256_shani.c' object='crypto_hash/sha256/shani/libshani_la-hash_sha256_shani.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_JOBSERVER@am__nodep@)$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshani_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o crypto_hash/sha256/shani/libshani_la-hash_sha256_shani.lo `test -f 'crypto_hash/sha256/shani/hash_sha256_shani.c' || echo '$(srcdir)/'`crypto_hash/sha256/shani/hash_sha256_shani.c
 
 crypto_aead/aegis128l/libsodium_la-aead_aegis128l.lo: crypto_aead/aegis128l/aead_aegis128l.c
 @am__fastdepCC_TRUE@	$(AM_JOBSERVER)$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libsodium_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT crypto_aead/aegis128l/libsodium_la-aead_aegis128l.lo -MD -MP -MF crypto_aead/aegis128l/$(DEPDIR)/libsodium_la-aead_aegis128l.Tpo -c -o crypto_aead/aegis128l/libsodium_la-aead_aegis128l.lo `test -f 'crypto_aead/aegis128l/aead_aegis128l.c' || echo '$(srcdir)/'`crypto_aead/aegis128l/aead_aegis128l.c
@@ -3832,7 +3895,9 @@ clean-libtool:
 	-rm -rf crypto_generichash/blake2b/ref/.libs crypto_generichash/blake2b/ref/_libs
 	-rm -rf crypto_hash/.libs crypto_hash/_libs
 	-rm -rf crypto_hash/sha256/.libs crypto_hash/sha256/_libs
+	-rm -rf crypto_hash/sha256/armsha2/.libs crypto_hash/sha256/armsha2/_libs
 	-rm -rf crypto_hash/sha256/cp/.libs crypto_hash/sha256/cp/_libs
+	-rm -rf crypto_hash/sha256/shani/.libs crypto_hash/sha256/shani/_libs
 	-rm -rf crypto_hash/sha3/.libs crypto_hash/sha3/_libs
 	-rm -rf crypto_hash/sha512/.libs crypto_hash/sha512/_libs
 	-rm -rf crypto_hash/sha512/cp/.libs crypto_hash/sha512/cp/_libs
@@ -4224,8 +4289,12 @@ distclean-generic:
 	-$(am__rm_f) crypto_hash/$(am__dirstamp)
 	-$(am__rm_f) crypto_hash/sha256/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) crypto_hash/sha256/$(am__dirstamp)
+	-$(am__rm_f) crypto_hash/sha256/armsha2/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) crypto_hash/sha256/armsha2/$(am__dirstamp)
 	-$(am__rm_f) crypto_hash/sha256/cp/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) crypto_hash/sha256/cp/$(am__dirstamp)
+	-$(am__rm_f) crypto_hash/sha256/shani/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) crypto_hash/sha256/shani/$(am__dirstamp)
 	-$(am__rm_f) crypto_hash/sha3/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) crypto_hash/sha3/$(am__dirstamp)
 	-$(am__rm_f) crypto_hash/sha512/$(DEPDIR)/$(am__dirstamp)
@@ -4408,7 +4477,9 @@ distclean: distclean-recursive
 	-rm -f crypto_generichash/blake2b/ref/$(DEPDIR)/libssse3_la-blake2b-compress-ssse3.Plo
 	-rm -f crypto_hash/$(DEPDIR)/libsodium_la-crypto_hash.Plo
 	-rm -f crypto_hash/sha256/$(DEPDIR)/libsodium_la-hash_sha256.Plo
+	-rm -f crypto_hash/sha256/armsha2/$(DEPDIR)/libarmcrypto_la-hash_sha256_armsha2.Plo
 	-rm -f crypto_hash/sha256/cp/$(DEPDIR)/libsodium_la-hash_sha256_cp.Plo
+	-rm -f crypto_hash/sha256/shani/$(DEPDIR)/libshani_la-hash_sha256_shani.Plo
 	-rm -f crypto_hash/sha3/$(DEPDIR)/libsodium_la-hash_sha3.Plo
 	-rm -f crypto_hash/sha512/$(DEPDIR)/libsodium_la-hash_sha512.Plo
 	-rm -f crypto_hash/sha512/cp/$(DEPDIR)/libsodium_la-hash_sha512_cp.Plo
@@ -4598,7 +4669,9 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f crypto_generichash/blake2b/ref/$(DEPDIR)/libssse3_la-blake2b-compress-ssse3.Plo
 	-rm -f crypto_hash/$(DEPDIR)/libsodium_la-crypto_hash.Plo
 	-rm -f crypto_hash/sha256/$(DEPDIR)/libsodium_la-hash_sha256.Plo
+	-rm -f crypto_hash/sha256/armsha2/$(DEPDIR)/libarmcrypto_la-hash_sha256_armsha2.Plo
 	-rm -f crypto_hash/sha256/cp/$(DEPDIR)/libsodium_la-hash_sha256_cp.Plo
+	-rm -f crypto_hash/sha256/shani/$(DEPDIR)/libshani_la-hash_sha256_shani.Plo
 	-rm -f crypto_hash/sha3/$(DEPDIR)/libsodium_la-hash_sha3.Plo
 	-rm -f crypto_hash/sha512/$(DEPDIR)/libsodium_la-hash_sha512.Plo
 	-rm -f crypto_hash/sha512/cp/$(DEPDIR)/libsodium_la-hash_sha512_cp.Plo
