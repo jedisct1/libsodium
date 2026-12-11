@@ -192,8 +192,10 @@ pub fn build(b: *std.Build) !void {
         try std.fs.cwd().openDir(b.build_root.path orelse ".", .{})
     else if (has_build_root_handle)
         b.build_root.handle
+    else if (@hasField(std.Build, "root"))
+        try b.root.openDir(io, ".", .{})
     else
-        try b.root.openDir(io, ".", .{});
+        try b.root().openDir(io, ".", .{});
 
     const src_path = "src/libsodium";
     const src_dir = if (pre_zig17)
