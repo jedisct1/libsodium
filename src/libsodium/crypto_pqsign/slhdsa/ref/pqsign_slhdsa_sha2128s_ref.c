@@ -474,7 +474,7 @@ slhdsa_sha2128s_ref_seed_keypair(unsigned char *pk, unsigned char *sk, const uns
 
     memmove(sk, seed, crypto_pqsign_slhdsa_sha2128s_SEEDBYTES);
     memcpy(sk + crypto_pqsign_slhdsa_sha2128s_SEEDBYTES, root, SLHDSA_N);
-    memcpy(pk, sk + 2U * SLHDSA_N, crypto_pqsign_slhdsa_sha2128s_PUBLICKEYBYTES);
+    memmove(pk, sk + 2U * SLHDSA_N, crypto_pqsign_slhdsa_sha2128s_PUBLICKEYBYTES);
 
     return 0;
 }
