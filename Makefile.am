@@ -3,6 +3,7 @@ ACLOCAL_AMFLAGS = -I m4
 EXTRA_DIST = \
 	autogen.sh \
 	build.zig \
+	build.zig.zon \
 	ChangeLog \
 	CITATION.cff \
 	LICENSE \

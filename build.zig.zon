@@ -1,0 +1,7 @@
+.{
+    .name = .libsodium,
+    .version = "1.0.22",
+    .fingerprint = 0x8b0e1f1c6730bf03,
+    .dependencies = .{},
+    .paths = .{""},
+}

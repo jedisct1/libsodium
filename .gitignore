@@ -193,3 +193,4 @@ tmp/
 Vagrantfile
 zig-cache
 zig-out
+zig-pkg
