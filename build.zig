@@ -348,22 +348,40 @@ pub fn build(b: *std.Build) !void {
         }
     }
 
-    {
+    tv: {
         const offline = b.option(bool, "offline", "Skip downloading test vectors; use cached files only") orelse false;
         const tv_options = b.addOptions();
         tv_options.addOption(bool, "offline", offline);
         tv_options.addOption([]const u8, "cache_dir", "test/vectors/cache");
 
-        const translate_c = b.addTranslateC(.{
-            .root_source_file = b.path("src/libsodium/include/sodium.h"),
-            .target = target,
-            .optimize = .debug,
-            .link_libc = true,
-        });
-        translate_c.addIncludePath(b.path("src/libsodium/include"));
-        translate_c.addIncludePath(b.path("src/libsodium/include/sodium"));
-        translate_c.addIncludePath(version_files.getDirectory());
-        const c_mod = translate_c.createModule();
+        const tv_step = b.step("test-vectors", "Run external test vectors (Rooterberg)");
+
+        const sodium_h = b.path("src/libsodium/include/sodium.h");
+        const include_paths = [_]std.Build.LazyPath{
+            b.path("src/libsodium/include"),
+            b.path("src/libsodium/include/sodium"),
+            version_files.getDirectory(),
+        };
+        const c_mod = if (@hasDecl(std.Build, "addTranslateC")) c: {
+            const translate_c = b.addTranslateC(.{
+                .root_source_file = sodium_h,
+                .target = target,
+                .optimize = .debug,
+                .link_libc = true,
+            });
+            for (include_paths) |path| translate_c.addIncludePath(path);
+            break :c translate_c.createModule();
+        } else c: {
+            const dep = b.dependencyStep(tv_step, "translate_c", .{}) orelse break :tv;
+            const translate_c = b.lazyImport(@This(), "translate_c") orelse break :tv;
+            const translator: translate_c.Translator = .init(b, dep, .{
+                .c_source_file = sodium_h,
+                .target = target,
+                .optimize = .debug,
+            });
+            for (include_paths) |path| translator.addIncludePath(path);
+            break :c translator.mod;
+        };
 
         const tv_mod = b.createModule(.{
             .root_source_file = b.path("test/vectors/main.zig"),
@@ -381,7 +399,6 @@ pub fn build(b: *std.Build) !void {
             .root_module = tv_mod,
         });
         const run_tv = b.addRunArtifact(tv_exe);
-        const tv_step = b.step("test-vectors", "Run external test vectors (Rooterberg)");
         tv_step.dependOn(&run_tv.step);
     }
 }

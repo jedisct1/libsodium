@@ -1,0 +1,13 @@
+.{
+    .name = .libsodium,
+    .version = "1.0.23",
+    .fingerprint = 0x8b0e1f1c6730bf03,
+    .dependencies = .{
+        .translate_c = .{
+            .url = "git+https://codeberg.org/ziglang/translate-c#5a430f45aab7827ee70e6b521973e10a5587e2dd",
+            .hash = "translate_c-3.0.0-dev.4-Q_BUWhNrBwAOLAJCrS9NcYuoWH5OOwXPrc-KSyC4uYEZ",
+            .lazy = true,
+        },
+    },
+    .paths = .{""},
+}
