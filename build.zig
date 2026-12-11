@@ -166,7 +166,8 @@ fn initLibConfig(b: *std.Build, target: std.Build.ResolvedTarget, lib: *Compile)
 
 pub fn build(b: *std.Build) !void {
     const io = b.graph.io;
-    const cwd = try b.root.openDir(io, ".", .{});
+    const build_root = if (@hasField(std.Build, "root")) b.root else b.root();
+    const cwd = try build_root.openDir(io, ".", .{});
 
     const src_path = "src/libsodium";
     const src_dir = try cwd.openDir(io, src_path, .{ .iterate = true });
