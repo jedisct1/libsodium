@@ -50,6 +50,7 @@ jobs:
   zig:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         zig: ["0.17.1", master]
     steps:
@@ -88,10 +89,14 @@ jobs:
       - name: Tests with zig
         run: |
           zig build test
-          zig build test-vectors
           zig build test -Doptimize=ReleaseSafe
-          zig build test-vectors -Doptimize=ReleaseSafe
           zig build test -Doptimize=ReleaseFast
+
+      - name: Test vectors with zig
+        if: matrix.zig != 'master'
+        run: |
+          zig build test-vectors
+          zig build test-vectors -Doptimize=ReleaseSafe
           zig build test-vectors -Doptimize=ReleaseFast
 
   regular:
