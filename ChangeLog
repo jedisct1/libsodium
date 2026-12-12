@@ -1,5 +1,10 @@
 * Version 1.0.23
   This point release includes all the changes from 1.0.22-stable, plus:
+  - SLH-DSA-SHA2-128s post-quantum signatures have been added, as
+    `crypto_pqsign_slhdsa_sha2128s_*()`.
+  - SHA-256 now uses the x86 and ARM SHA instructions when the CPU has
+    them. `sodium_runtime_has_shani()` and `sodium_runtime_has_armsha2()`
+    report their availability.
   - Support for WebAssembly/WASI has been removed. Zig builds target
     `wasm32-freestanding` instead.
   - Building with `zig build` now requires Zig 0.17 or later.
