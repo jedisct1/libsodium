@@ -334,6 +334,8 @@ main(void)
         assert(sodium_ip2bin(ip_bytes, "2001:::1", strlen("2001:::1")) == -1);
         assert(sodium_ip2bin(ip_bytes, "2001::1::1", strlen("2001::1::1")) == -1);
         assert(sodium_ip2bin(ip_bytes, "1:2:3:4:5:6:7:8:9", strlen("1:2:3:4:5:6:7:8:9")) == -1);
+        assert(sodium_ip2bin(ip_bytes, "1:2:3:4:5:6:7:8:9:a", strlen("1:2:3:4:5:6:7:8:9:a")) == -1);
+        assert(sodium_ip2bin(ip_bytes, "1:2:3:4:5:6:7:1.2.3.4", strlen("1:2:3:4:5:6:7:1.2.3.4")) == -1);
         assert(sodium_ip2bin(ip_bytes, "12345:1:1:1:1:1:1:1", strlen("12345:1:1:1:1:1:1:1")) == -1);
         assert(sodium_ip2bin(ip_bytes, "2001:db8:g:1:1:1:1:1", strlen("2001:db8:g:1:1:1:1:1")) == -1);
         assert(sodium_ip2bin(ip_bytes, ":2001:db8::1", strlen(":2001:db8::1")) == -1);

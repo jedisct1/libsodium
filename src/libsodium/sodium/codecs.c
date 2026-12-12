@@ -425,7 +425,7 @@ parse_ipv6(const char *src, const char *end, unsigned char out[16])
                 curtok = ++p;
                 continue;
             }
-            if (tp + 2 > endp) {
+            if (endp - tp < 2) {
                 return 0;
             }
             *tp++      = (unsigned char) (val >> 8);
@@ -440,7 +440,7 @@ parse_ipv6(const char *src, const char *end, unsigned char out[16])
             continue;
         }
         if (ch == '.') {
-            if (tp + 4 > endp || parse_ipv4(curtok, end, tp) == 0) {
+            if (endp - tp < 4 || parse_ipv4(curtok, end, tp) == 0) {
                 return 0;
             }
             tp += 4;
@@ -457,7 +457,7 @@ parse_ipv6(const char *src, const char *end, unsigned char out[16])
         p++;
     }
     if (saw_xdigit) {
-        if (tp + 2 > endp) {
+        if (endp - tp < 2) {
             return 0;
         }
         *tp++ = (unsigned char) (val >> 8);
