@@ -4,8 +4,8 @@
     .fingerprint = 0x8b0e1f1c6730bf03,
     .dependencies = .{
         .translate_c = .{
-            .url = "git+https://github.com/jedisct1/translate-c#09bdaca8263220ad8bcfe2d4b9120d773b3d0ca2",
-            .hash = "translate_c-3.0.0-dev.4-Q_BUWglsBwAxpjypKkZYJma5nCWOGgiaebC9fI2vFGE-",
+            .url = "git+https://github.com/jedisct1/translate-c#9f5e62f096d5c11f478c929ef12df0a2f8215296",
+            .hash = "translate_c-3.0.0-dev.5-Q_BUWoxsBwBwBYG3i3pZpIvmTwdfpk1t2iZjH8F4HTxE",
             .lazy = true,
         },
     },
