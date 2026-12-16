@@ -658,6 +658,8 @@ indcpa_enc(unsigned char       ct[crypto_kem_mlkem768_CIPHERTEXTBYTES],
     sodium_memzero(&ep, sizeof ep);
     sodium_memzero(&epp, sizeof epp);
     sodium_memzero(&k, sizeof k);
+    sodium_memzero(&b, sizeof b);
+    sodium_memzero(&v, sizeof v);
 }
 
 static void
