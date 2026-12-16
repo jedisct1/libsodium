@@ -4,8 +4,8 @@
     .fingerprint = 0x8b0e1f1c6730bf03,
     .dependencies = .{
         .translate_c = .{
-            .url = "git+https://github.com/jedisct1/translate-c#9f5e62f096d5c11f478c929ef12df0a2f8215296",
-            .hash = "translate_c-3.0.0-dev.5-Q_BUWoxsBwBwBYG3i3pZpIvmTwdfpk1t2iZjH8F4HTxE",
+            .url = "git+https://codeberg.org/ziglang/translate-c#df05238d1c11de0f5abab4111ddca558ccf5ccd1",
+            .hash = "translate_c-3.0.0-dev.5-Q_BUWrNrBwAUdJRx9GiviM-EpTLd5J3WfRCBdKTnevvD",
             .lazy = true,
         },
     },
