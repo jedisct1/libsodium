@@ -420,8 +420,6 @@ poly_challenge(poly *c, const unsigned char seed[MLDSA44_CTILDEBYTES])
         c->coeffs[b] = 1 + ((0U - (uint32_t) (signs & 1)) & (MLDSA44_Q - 2));
         signs >>= 1;
     }
-    sodium_memzero(&state, sizeof state);
-    sodium_memzero(buf, sizeof buf);
 }
 
 static void
@@ -1019,8 +1017,6 @@ hash_w1(unsigned char       ctilde[MLDSA44_CTILDEBYTES],
     crypto_xof_shake256_update(&state, mu, MLDSA44_CRHBYTES);
     crypto_xof_shake256_update(&state, w1packed, sizeof w1packed);
     crypto_xof_shake256_squeeze(&state, ctilde, MLDSA44_CTILDEBYTES);
-    sodium_memzero(&state, sizeof state);
-    sodium_memzero(w1packed, sizeof w1packed);
 }
 
 int
@@ -1211,13 +1207,10 @@ end:
     sodium_memzero(&y, sizeof y);
     sodium_memzero(&z, sizeof z);
     sodium_memzero(&w0, sizeof w0);
-    sodium_memzero(&w1, sizeof w1);
     sodium_memzero(&h, sizeof h);
-    sodium_memzero(&cp, sizeof cp);
     sodium_memzero(&state, sizeof state);
     sodium_memzero(buf, sizeof buf);
     sodium_memzero(rhoprime, sizeof rhoprime);
-    sodium_memzero(ctilde, sizeof ctilde);
     if (ret != 0) {
         memset(sig, 0, crypto_pqsign_mldsa44_BYTES);
     }
@@ -1238,7 +1231,6 @@ mldsa44_ref_verify_detached(const unsigned char *sig, const unsigned char *m,
     unsigned char             mu[MLDSA44_CRHBYTES];
     unsigned char             ctilde[MLDSA44_CTILDEBYTES];
     unsigned int              i;
-    int                       ret;
 
     if (ctxlen > crypto_pqsign_mldsa44_CONTEXTBYTES_MAX ||
         mlen > crypto_pqsign_mldsa44_MESSAGEBYTES_MAX) {
@@ -1278,9 +1270,5 @@ mldsa44_ref_verify_detached(const unsigned char *sig, const unsigned char *m,
     polyvec_use_hint(&w1, &w1, &h);
     hash_w1(ctilde, mu, &w1);
 
-    ret = crypto_verify_32(ctilde, sig);
-
-    sodium_memzero(mu, sizeof mu);
-
-    return ret;
+    return crypto_verify_32(ctilde, sig);
 }
