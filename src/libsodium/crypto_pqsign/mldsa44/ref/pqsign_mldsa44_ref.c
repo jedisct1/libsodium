@@ -651,17 +651,16 @@ polyvec_invntt(polyvec *r)
 static void
 polyvec_basemul_acc(poly *r, const polyvec *a, const polyvec *b)
 {
-    poly         t;
-    unsigned int i;
+    uint64_t     t;
+    unsigned int i, j;
 
-    poly_basemul(r, &a->vec[0], &b->vec[0]);
-    for (i = 1; i < MLDSA44_L; i++) {
-        poly_basemul(&t, &a->vec[i], &b->vec[i]);
-        poly_add(r, r, &t);
+    for (i = 0; i < MLDSA44_N; i++) {
+        t = 0;
+        for (j = 0; j < MLDSA44_L; j++) {
+            t += (uint64_t) a->vec[j].coeffs[i] * b->vec[j].coeffs[i];
+        }
+        r->coeffs[i] = montgomery_reduce(t);
     }
-
-    poly_reduce(r);
-    sodium_memzero(&t, sizeof t);
 }
 
 static void
