@@ -49,6 +49,10 @@ jobs:
 
   zig:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        zig: ["0.17.1", master]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,7 +64,7 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
-          version: 0.17.1
+          version: ${{ matrix.zig }}
 
       - name: Autogen
         run: ./autogen.sh -s
@@ -81,6 +85,12 @@ jobs:
           zig build -Dtarget=wasm32-freestanding -Dwasm_freestanding_libc=false
           zig build -Doptimize=ReleaseFast
           rm -fr zig-cache zig-out
+
+      - name: Tests with zig
+        run: |
+          zig build test
+          zig build test -Doptimize=ReleaseSafe
+          zig build test -Doptimize=ReleaseFast
 
   regular:
     runs-on: ubuntu-latest
