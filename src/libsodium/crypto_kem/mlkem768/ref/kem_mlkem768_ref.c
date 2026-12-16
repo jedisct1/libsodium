@@ -699,6 +699,8 @@ cmov(unsigned char *r, const unsigned char *x, size_t len, unsigned char b)
 
 #ifdef HAVE_INLINE_ASM
     __asm__ __volatile__("" : "+r"(mask));
+#else
+    mask ^= (unsigned char) optblocker_i16;
 #endif
 
     for (i = 0; i < len; i++) {
