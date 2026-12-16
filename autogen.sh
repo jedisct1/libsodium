@@ -103,21 +103,39 @@ if [ "$overwrite_config" = false ]; then
   fi
 fi
 
-[ "$update_config" = true ] &&
-  command -v curl >/dev/null 2>&1 && {
+if [ "$update_config" = true ] && [ -z "$DO_NOT_UPDATE_CONFIG_SCRIPTS" ]; then
   echo "Downloading config.guess and config.sub..."
 
-  curl -sSL --fail -o config.guess \
-    'https://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.guess;hb=HEAD' &&
-    chmod +x config.guess &&
-    chmod +x build-aux/config.guess
+  config_repo="config.git.tmp.$$"
+  if command -v git >/dev/null 2>&1; then
+    for url in \
+      "https://https.git.savannah.gnu.org/git/config.git" \
+      "https://git.savannah.gnu.org/git/config.git"; do
+      # git has no connection timeout, so make sure that the server responds first.
+      if command -v curl >/dev/null 2>&1 &&
+        ! curl -sL --fail --connect-timeout 10 --max-time 15 -o /dev/null \
+          "$url/info/refs?service=git-upload-pack"; then
+        continue
+      fi
+      GIT_TERMINAL_PROMPT=0 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=15 \
+        clone --bare --depth 1 --quiet "$url" "$config_repo" 2>/dev/null && break
+    done
+  fi
 
-  curl -sSL --fail -o config.sub \
-    'https://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.sub;hb=HEAD' &&
-    chmod +x build-aux/config.sub &&
-    mv -f config.sub build-aux/config.sub
+  for file in config.guess config.sub; do
+    if { git --git-dir="$config_repo" cat-file blob "HEAD:$file" >"$file" ||
+      curl -sL --fail --connect-timeout 10 --max-time 30 \
+        -o "$file" "https://git.savannah.gnu.org/cgit/config.git/plain/$file"; } 2>/dev/null &&
+      grep -q '^timestamp=' "$file" &&
+      chmod +x "$file" &&
+      mv -f "$file" "build-aux/$file"; then
+      echo "Updated $file."
+    else
+      echo "Warning: unable to update $file; keeping the existing copy." >&2
+    fi
+  done
 
-  echo "Done."
-}
+  rm -rf "$config_repo"
+fi
 
 rm -f config.guess config.sub
