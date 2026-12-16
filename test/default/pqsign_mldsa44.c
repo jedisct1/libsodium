@@ -579,6 +579,13 @@ tv_pqsign_mldsa44(void)
     assert(crypto_pqsign_mldsa44_verify_detached(sig, guard_page, 0, pk) == 0);
     assert(crypto_pqsign_mldsa44_verify_detached_ctx(sig, NULL, 0, NULL, 0, pk) == 0);
 
+    assert(crypto_pqsign_mldsa44_verify_detached(
+               sig, guard_page, crypto_pqsign_mldsa44_MESSAGEBYTES_MAX + 1ULL, pk) == -1);
+    siglen = 1;
+    assert(crypto_pqsign_mldsa44_detached(
+               sig, &siglen, guard_page, crypto_pqsign_mldsa44_MESSAGEBYTES_MAX + 1ULL, sk) == -1);
+    assert(siglen == 0 && sodium_is_zero(sig, crypto_pqsign_mldsa44_BYTES));
+
     memcpy(sk2, sk, crypto_pqsign_mldsa44_SECRETKEYBYTES);
     sk2[128] |= 0x07;
     memset(sig, 0xa5, crypto_pqsign_mldsa44_BYTES);

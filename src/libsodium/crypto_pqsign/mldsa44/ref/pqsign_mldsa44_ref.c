@@ -1125,7 +1125,8 @@ mldsa44_ref_sign_detached(unsigned char *sig, unsigned long long *siglen_p,
 
     COMPILER_ASSERT(MLDSA44_SIGN_MAX_ITERATIONS * MLDSA44_L <= 65536);
 
-    if (ctxlen > crypto_pqsign_mldsa44_CONTEXTBYTES_MAX) {
+    if (ctxlen > crypto_pqsign_mldsa44_CONTEXTBYTES_MAX ||
+        mlen > crypto_pqsign_mldsa44_MESSAGEBYTES_MAX) {
         goto end;
     }
 
@@ -1240,7 +1241,8 @@ mldsa44_ref_verify_detached(const unsigned char *sig, const unsigned char *m,
     unsigned int              i;
     int                       ret;
 
-    if (ctxlen > crypto_pqsign_mldsa44_CONTEXTBYTES_MAX) {
+    if (ctxlen > crypto_pqsign_mldsa44_CONTEXTBYTES_MAX ||
+        mlen > crypto_pqsign_mldsa44_MESSAGEBYTES_MAX) {
         return -1;
     }
 
