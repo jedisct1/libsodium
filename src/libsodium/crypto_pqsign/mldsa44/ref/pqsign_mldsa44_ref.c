@@ -139,6 +139,8 @@ poly_ntt(poly *r)
     }
 }
 
+/* Inputs must stay below 2Q. NTT coefficients are below 17Q, and
+ * poly_basemul and polyvec_basemul_acc return values below 1.6Q. */
 static void
 poly_invntt(poly *r)
 {
