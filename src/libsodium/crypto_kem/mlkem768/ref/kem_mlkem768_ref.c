@@ -403,6 +403,7 @@ polyvec_basemul_acc(poly *r, const polyvec *a, const polyvec *b)
     }
 
     poly_reduce(r);
+    sodium_memzero(&t, sizeof t);
 }
 
 static void
