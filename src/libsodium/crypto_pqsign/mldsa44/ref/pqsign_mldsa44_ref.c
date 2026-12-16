@@ -1167,21 +1167,21 @@ mldsa44_ref_sign_detached(unsigned char *sig, unsigned long long *siglen_p,
         poly_challenge(&cp, ctilde);
         poly_ntt(&cp);
 
-        polyvec_basemul_poly(&h, &cp, &s2);
-        polyvec_invntt(&h);
-        polyvec_sub(&w0, &w0, &h);
-        polyvec_reduce(&w0);
-        polyvec_csubq(&w0);
-        if (polyvec_chknorm(&w0, MLDSA44_GAMMA2 - MLDSA44_BETA) != 0) {
-            continue;
-        }
-
         polyvec_basemul_poly(&z, &cp, &s1);
         polyvec_invntt(&z);
         polyvec_add(&z, &z, &y);
         polyvec_reduce(&z);
         polyvec_csubq(&z);
         if (polyvec_chknorm(&z, MLDSA44_GAMMA1 - MLDSA44_BETA) != 0) {
+            continue;
+        }
+
+        polyvec_basemul_poly(&h, &cp, &s2);
+        polyvec_invntt(&h);
+        polyvec_sub(&w0, &w0, &h);
+        polyvec_reduce(&w0);
+        polyvec_csubq(&w0);
+        if (polyvec_chknorm(&w0, MLDSA44_GAMMA2 - MLDSA44_BETA) != 0) {
             continue;
         }
 
