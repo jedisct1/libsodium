@@ -1,5 +1,7 @@
 * Version 1.0.23
   This point release includes all the changes from 1.0.22-stable, plus:
+  - ML-DSA-44 post-quantum signatures have been added, as
+    `crypto_pqsign_mldsa44_*()`.
   - SLH-DSA-SHA2-128s post-quantum signatures have been added, as
     `crypto_pqsign_slhdsa_sha2128s_*()`.
   - SHA-256 now uses the x86 and ARM SHA instructions when the CPU has
