@@ -71,9 +71,6 @@ libsodium_la_SOURCES = \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna32.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna64.h \
 	crypto_onetimeauth/poly1305/donna/poly1305_donna.c \
-	crypto_pqsign/mldsa44/pqsign_mldsa44.c \
-	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c \
-	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h \
 	crypto_pqsign/slhdsa/pqsign_slhdsa_sha2128s.c \
 	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.c \
 	crypto_pqsign/slhdsa/ref/pqsign_slhdsa_sha2128s_ref.h \
@@ -203,6 +200,9 @@ libsodium_la_SOURCES += \
 	crypto_box/curve25519xchacha20poly1305/box_seal_curve25519xchacha20poly1305.c \
 	crypto_core/ed25519/core_ed25519.c \
 	crypto_core/ed25519/core_ristretto255.c \
+	crypto_pqsign/mldsa44/pqsign_mldsa44.c \
+	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.c \
+	crypto_pqsign/mldsa44/ref/pqsign_mldsa44_ref.h \
 	crypto_pwhash/scryptsalsa208sha256/crypto_scrypt-common.c \
 	crypto_pwhash/scryptsalsa208sha256/crypto_scrypt.h \
 	crypto_pwhash/scryptsalsa208sha256/scrypt_platform.c \
