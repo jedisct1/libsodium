@@ -85,7 +85,7 @@ void crypto_core_ristretto255_scalar_mul(unsigned char *z,
             __attribute__ ((nonnull));
 
 /*
- * The interval `s` is sampled from should be at least 317 bits to ensure almost
+ * The interval `s` should be sampled from a space of at least 317 bits to ensure almost
  * uniformity of `r` over `L`.
  */
 SODIUM_EXPORT
