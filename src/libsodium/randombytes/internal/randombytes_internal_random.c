@@ -433,17 +433,20 @@ randombytes_internal_random_stir(void)
              sodium_misuse(); /* LCOV_EXCL_LINE */
          }
      }
-# elif defined(NONEXISTENT_DEV_RANDOM) && defined(HAVE_SAFE_ARC4RANDOM)
-    arc4random_buf(stream.key, sizeof stream.key);
-# elif !defined(NONEXISTENT_DEV_RANDOM)
-    if (global.random_data_source_fd == -1 ||
-        safe_read(global.random_data_source_fd, stream.key,
-                  sizeof stream.key) != (ssize_t) sizeof stream.key) {
-        sodium_misuse(); /* LCOV_EXCL_LINE */
-    }
-# else
-    sodium_misuse();
 # endif
+    if (global.getentropy_available == 0 && global.getrandom_available == 0) {
+# if defined(NONEXISTENT_DEV_RANDOM) && defined(HAVE_SAFE_ARC4RANDOM)
+        arc4random_buf(stream.key, sizeof stream.key);
+# elif !defined(NONEXISTENT_DEV_RANDOM)
+        if (global.random_data_source_fd == -1 ||
+            safe_read(global.random_data_source_fd, stream.key,
+                      sizeof stream.key) != (ssize_t) sizeof stream.key) {
+            sodium_misuse(); /* LCOV_EXCL_LINE */
+        }
+# else
+        sodium_misuse();
+# endif
+    }
 
 #else /* _WIN32 */
     if (! RtlGenRandom((PVOID) stream.key, (ULONG) sizeof stream.key)) {
@@ -506,9 +509,10 @@ randombytes_internal_random_close(void)
     if (global.getrandom_available != 0) {
         ret = 0;
     }
-# elif defined(HAVE_SAFE_ARC4RANDOM)
+# endif
+# if defined(NONEXISTENT_DEV_RANDOM) && defined(HAVE_SAFE_ARC4RANDOM)
     ret = 0;
-# else
+# elif !defined(NONEXISTENT_DEV_RANDOM)
     if (global.random_data_source_fd != -1 &&
         close(global.random_data_source_fd) == 0) {
         global.random_data_source_fd = -1;
