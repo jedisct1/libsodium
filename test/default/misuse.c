@@ -9,10 +9,20 @@
 #endif
 
 static void
-sigabrt_handler_15(int sig)
+sigabrt_handler_16(int sig)
 {
     (void) sig;
     _exit(0);
+}
+
+static void
+sigabrt_handler_15(int sig)
+{
+    (void) sig;
+    signal(SIGABRT, sigabrt_handler_16);
+    crypto_stream_chacha20_ietf_xor_ic(guard_page, guard_page, 0x4000000001ULL,
+                                       guard_page, 0U, guard_page);
+    _exit(1);
 }
 
 # ifndef SODIUM_LIBRARY_MINIMAL
