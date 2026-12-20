@@ -163,8 +163,9 @@ SHA256_Transform(uint32_t state[8], const uint8_t block[64], uint32_t W[64],
     }
 }
 
-static void
-sha256_transform_cp(uint32_t state[8], const unsigned char *in, size_t blocks)
+/* Not inlined, so that _crypto_hash_sha256_transform() stays cheap when the SHA instructions are used */
+static SHA256_NOINLINE void
+sha256_blocks_cp(uint32_t state[8], const unsigned char *in, size_t blocks, int wipe)
 {
     uint32_t tmp32[64 + 8];
 
@@ -173,6 +174,15 @@ sha256_transform_cp(uint32_t state[8], const unsigned char *in, size_t blocks)
         in += 64;
         blocks--;
     }
+    if (wipe != 0) {
+        sodium_memzero((void *) tmp32, sizeof tmp32);
+    }
+}
+
+static void
+sha256_transform_cp(uint32_t state[8], const unsigned char *in, size_t blocks)
+{
+    sha256_blocks_cp(state, in, blocks, 1);
 }
 
 typedef void (*sha256_transform_fn)(uint32_t state[8], const unsigned char *in, size_t blocks);
@@ -294,7 +304,11 @@ crypto_hash_sha256(unsigned char *out, const unsigned char *in,
 void
 _crypto_hash_sha256_transform(uint32_t state[8], const unsigned char *in, size_t blocks)
 {
-    sha256_transform(state, in, blocks);
+    if (sha256_transform == sha256_transform_cp) {
+        sha256_blocks_cp(state, in, blocks, 0);
+    } else {
+        sha256_transform(state, in, blocks);
+    }
 }
 
 int
