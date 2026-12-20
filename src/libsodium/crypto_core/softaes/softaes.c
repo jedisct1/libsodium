@@ -49,31 +49,16 @@ rot_word(uint32_t w)
 void
 softaes_expand_key128(SoftAesBlock rkeys[11], const uint8_t key[16])
 {
-    uint32_t w[44];
-    size_t   i;
+    SoftAesBlock t = softaes_block_load(key);
+    size_t       i;
 
-    w[0] = (uint32_t) key[0] | ((uint32_t) key[1] << 8) | ((uint32_t) key[2] << 16) |
-           ((uint32_t) key[3] << 24);
-    w[1] = (uint32_t) key[4] | ((uint32_t) key[5] << 8) | ((uint32_t) key[6] << 16) |
-           ((uint32_t) key[7] << 24);
-    w[2] = (uint32_t) key[8] | ((uint32_t) key[9] << 8) | ((uint32_t) key[10] << 16) |
-           ((uint32_t) key[11] << 24);
-    w[3] = (uint32_t) key[12] | ((uint32_t) key[13] << 8) | ((uint32_t) key[14] << 16) |
-           ((uint32_t) key[15] << 24);
-
-    for (i = 4; i < 44; i++) {
-        uint32_t temp = w[i - 1];
-        if (i % 4 == 0) {
-            temp = sub_word(rot_word(temp)) ^ ((uint32_t) RCON[i / 4]);
-        }
-        w[i] = w[i - 4] ^ temp;
-    }
-
-    for (i = 0; i < 11; i++) {
-        rkeys[i].w0 = w[i * 4 + 0];
-        rkeys[i].w1 = w[i * 4 + 1];
-        rkeys[i].w2 = w[i * 4 + 2];
-        rkeys[i].w3 = w[i * 4 + 3];
+    rkeys[0] = t;
+    for (i = 1; i < 11; i++) {
+        t.w0 ^= sub_word(rot_word(t.w3)) ^ (uint32_t) RCON[i];
+        t.w1 ^= t.w0;
+        t.w2 ^= t.w1;
+        t.w3 ^= t.w2;
+        rkeys[i] = t;
     }
 }
 
