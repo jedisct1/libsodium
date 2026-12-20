@@ -197,10 +197,12 @@ static void
 nd_encrypt(uint8_t *out, const uint8_t *in, const uint8_t *t, const uint8_t *k)
 {
     KeySchedule rkeys;
+    uint8_t     tweak[8];
 
+    memcpy(tweak, t, sizeof tweak);
     expand_key(rkeys, k);
-    memcpy(out, t, 8);
     aes_encrypt_with_tweak(out + 8, in, t, rkeys);
+    memcpy(out, tweak, sizeof tweak);
     sodium_memzero(rkeys, sizeof rkeys);
 }
 
@@ -220,9 +222,11 @@ ndx_encrypt(uint8_t *out, const uint8_t *in, const uint8_t *t, const uint8_t *k)
     KeySchedule tkeys;
     KeySchedule rkeys;
     uint8_t     diff[16];
+    uint8_t     tweak[16];
     size_t      i;
     uint8_t     d;
 
+    memcpy(tweak, t, sizeof tweak);
     expand_key(tkeys, k + 16);
     expand_key(rkeys, k);
 
@@ -238,8 +242,8 @@ ndx_encrypt(uint8_t *out, const uint8_t *in, const uint8_t *t, const uint8_t *k)
         expand_key(rkeys, diff);
     }
 
-    memcpy(out, t, 16);
     aes_xex_encrypt(out + 16, in, t, tkeys, rkeys);
+    memcpy(out, tweak, sizeof tweak);
     sodium_memzero(diff, sizeof diff);
     sodium_memzero(rkeys, sizeof rkeys);
     sodium_memzero(tkeys, sizeof tkeys);
