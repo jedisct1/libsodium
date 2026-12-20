@@ -223,10 +223,15 @@ main(void)
     assert(crypto_pqsign_slhdsa_sha2128s_verify_detached_ctx(sig, guard_page, 0, other,
                                                              sizeof other, pk) == -1);
 
-    /* A context that is too long is rejected without being read */
+    /* A context or a message that is too long is rejected without being read */
     assert(crypto_pqsign_slhdsa_sha2128s_verify_detached_ctx(
                sig, guard_page, 0, guard_page, crypto_pqsign_slhdsa_sha2128s_CONTEXTBYTES_MAX + 1,
                pk) == -1);
+    assert(crypto_pqsign_slhdsa_sha2128s_verify_detached(
+               sig, guard_page, crypto_pqsign_slhdsa_sha2128s_MESSAGEBYTES_MAX + 1, pk) == -1);
+    assert(crypto_pqsign_slhdsa_sha2128s_detached(
+               sig, NULL, guard_page, crypto_pqsign_slhdsa_sha2128s_MESSAGEBYTES_MAX + 1,
+               sk) == -1);
 
     /* A failed signature leaves nothing in the output buffer */
     memset(sig, 0xa5, crypto_pqsign_slhdsa_sha2128s_BYTES);
