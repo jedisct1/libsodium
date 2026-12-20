@@ -229,44 +229,38 @@ argon2_verify(const char *encoded, const void *pwd, const size_t pwdlen,
     if (encoded_len > UINT32_MAX) {
         return ARGON2_DECODING_LENGTH_FAIL; /* LCOV_EXCL_LINE */
     }
-    ctx.adlen   = (uint32_t) encoded_len;
     ctx.saltlen = (uint32_t) encoded_len;
     ctx.outlen  = (uint32_t) encoded_len;
 
-    ctx.ad   = (uint8_t *) malloc(ctx.adlen);
     ctx.salt = (uint8_t *) malloc(ctx.saltlen);
     ctx.out  = (uint8_t *) malloc(ctx.outlen);
     /* LCOV_EXCL_START */
-    if (!ctx.out || !ctx.salt || !ctx.ad) {
-        free(ctx.ad);
+    if (!ctx.out || !ctx.salt) {
         free(ctx.salt);
         free(ctx.out);
         return ARGON2_MEMORY_ALLOCATION_ERROR;
     }
     /* LCOV_EXCL_STOP */
+
+    decode_result = argon2_decode_string(&ctx, encoded, type);
+    if (decode_result != ARGON2_OK) {
+        free(ctx.salt);
+        free(ctx.out);
+        return decode_result;
+    }
+
     out = (uint8_t *) malloc(ctx.outlen);
     if (!out) {
         /* LCOV_EXCL_START */
-        free(ctx.ad);
         free(ctx.salt);
         free(ctx.out);
         return ARGON2_MEMORY_ALLOCATION_ERROR;
         /* LCOV_EXCL_STOP */
     }
 
-    decode_result = argon2_decode_string(&ctx, encoded, type);
-    if (decode_result != ARGON2_OK) {
-        free(ctx.ad);
-        free(ctx.salt);
-        free(ctx.out);
-        free(out);
-        return decode_result;
-    }
-
     ret = argon2_hash(ctx.t_cost, ctx.m_cost, ctx.threads, pwd, pwdlen,
                       ctx.salt, ctx.saltlen, out, ctx.outlen, NULL, 0, type);
 
-    free(ctx.ad);
     free(ctx.salt);
 
     if (ret == ARGON2_OK && sodium_memcmp(out, ctx.out, ctx.outlen) != 0) {
