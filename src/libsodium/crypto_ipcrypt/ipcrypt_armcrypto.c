@@ -31,8 +31,8 @@
 
 typedef uint64x2_t BlockVec;
 
-#    define LOAD128(a)        vld1q_u64((const uint64_t *) (const void *) (a))
-#    define STORE128(a, b)    vst1q_u64((uint64_t *) (void *) (a), (b))
+#    define LOAD128(a)        vreinterpretq_u64_u8(vld1q_u8(a))
+#    define STORE128(a, b)    vst1q_u8((a), vreinterpretq_u8_u64(b))
 #    define XOR128(a, b)      veorq_u64((a), (b))
 #    define XOR128_3(a, b, c) veorq_u64(veorq_u64((a), (b)), (c))
 #    define SET64x2(a, b)     vsetq_lane_u64((uint64_t) (a), vmovq_n_u64((uint64_t) (b)), 1)
@@ -150,7 +150,7 @@ aes_decrypt(uint8_t out[16], const uint8_t in[16], const BlockVec *rkeys)
 static BlockVec
 tweak_expand(const uint8_t tweak[8])
 {
-    return vreinterpretq_u64_u32(vmovl_u16(vld1_u16((const uint16_t *) (tweak))));
+    return vreinterpretq_u64_u32(vmovl_u16(vreinterpret_u16_u8(vld1_u8(tweak))));
 }
 
 static void
