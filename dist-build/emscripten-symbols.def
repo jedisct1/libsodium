@@ -351,7 +351,6 @@ _crypto_kdf_primitive 0 1
 _crypto_kem_ciphertextbytes 1 1
 _crypto_kem_dec 1 1
 _crypto_kem_enc 1 1
-_crypto_kem_enc_deterministic 1 1
 _crypto_kem_keypair 1 1
 _crypto_kem_primitive 1 1
 _crypto_kem_publickeybytes 1 1
