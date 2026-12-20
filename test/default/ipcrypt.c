@@ -842,11 +842,25 @@ main(void)
             printf("FAILED: randomized nd round-trip\n");
             return 1;
         }
+        memcpy(nd_output2, input, sizeof input);
+        memcpy(nd_output2 + sizeof input, tweak_nd, sizeof tweak_nd);
+        crypto_ipcrypt_nd_encrypt(nd_output2, nd_output2, nd_output2 + sizeof input, key);
+        if (memcmp(nd_output2, nd_output, sizeof nd_output) != 0) {
+            printf("FAILED: randomized nd in-place encryption\n");
+            return 1;
+        }
 
         crypto_ipcrypt_ndx_encrypt(ndx_output, input, tweak_ndx, ndx_key);
         crypto_ipcrypt_ndx_decrypt(decrypted, ndx_output, ndx_key);
         if (memcmp(input, decrypted, sizeof input) != 0) {
             printf("FAILED: randomized ndx round-trip\n");
+            return 1;
+        }
+        memcpy(ndx_output2, input, sizeof input);
+        memcpy(ndx_output2 + sizeof input, tweak_ndx, sizeof tweak_ndx);
+        crypto_ipcrypt_ndx_encrypt(ndx_output2, ndx_output2, ndx_output2 + sizeof input, ndx_key);
+        if (memcmp(ndx_output2, ndx_output, sizeof ndx_output) != 0) {
+            printf("FAILED: randomized ndx in-place encryption\n");
             return 1;
         }
 
