@@ -227,7 +227,21 @@ if [ -f "$FILE" ]; then
     fi
 fi
 
-# 9. configure (generated from configure.ac)
+# 9. build.zig.zon
+FILE="build.zig.zon"
+if [ -f "$FILE" ]; then
+    ZIG_VERSION=$(sed -n 's/.*\.version *= *"\([0-9]*\.[0-9]*\.[0-9]*\)".*/\1/p' "$FILE")
+
+    if [ "$ZIG_VERSION" != "$VERSION" ]; then
+        error "$FILE: version is '$ZIG_VERSION', expected '$VERSION'"
+    else
+        ok "$FILE: version"
+    fi
+else
+    error "$FILE not found"
+fi
+
+# 10. configure (generated from configure.ac)
 FILE="configure"
 if [ -f "$FILE" ]; then
     CONF_VERSION=$(sed -n "s/^PACKAGE_VERSION='\([0-9]*\.[0-9]*\.[0-9]*\)'/\1/p" "$FILE")
