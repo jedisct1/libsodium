@@ -2586,9 +2586,8 @@ ge25519_from_hash(unsigned char s[32], const unsigned char h[64])
     fe25519_frombytes(fe_f, fl);
     fe25519_frombytes(fe_g, gl);
     fe_f[0] += (((h[32] >> 5) ^ optblocker_u8) >> 2) * 19;
-    for (i = 0; i < sizeof (fe25519) / sizeof fe_f[0]; i++) {
-        fe_f[i] += 38 * fe_g[i];
-    }
+    fe25519_mul32(fe_g, fe_g, 38);
+    fe25519_add(fe_f, fe_f, fe_g);
     fe25519_reduce(fe_f, fe_f);
     ge25519_elligator2(s, fe_f, x_sign);
 }
