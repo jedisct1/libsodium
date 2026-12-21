@@ -104,7 +104,7 @@ TESTS = $(am__EXEEXT_3)
 @MINIMAL_FALSE@	kdf_hkdf2 \
 @MINIMAL_FALSE@	kdf_hkdf3 \
 @MINIMAL_FALSE@	kdf_hkdf4 \
-@MINIMAL_FALSE@	pqsign_mldsa44 \
+@MINIMAL_FALSE@	pqsign_slhdsa_sha2128s \
 @MINIMAL_FALSE@	pwhash_scrypt \
 @MINIMAL_FALSE@	stream5 \
 @MINIMAL_FALSE@	stream6 \
@@ -139,7 +139,8 @@ CONFIG_CLEAN_VPATH_FILES =
 @MINIMAL_FALSE@am__EXEEXT_2 = core_ed25519$(EXEEXT) \
 @MINIMAL_FALSE@	core_ristretto255$(EXEEXT) kdf_hkdf$(EXEEXT) \
 @MINIMAL_FALSE@	kdf_hkdf2$(EXEEXT) kdf_hkdf3$(EXEEXT) \
-@MINIMAL_FALSE@	kdf_hkdf4$(EXEEXT) pqsign_mldsa44$(EXEEXT) \
+@MINIMAL_FALSE@	kdf_hkdf4$(EXEEXT) \
+@MINIMAL_FALSE@	pqsign_slhdsa_sha2128s$(EXEEXT) \
 @MINIMAL_FALSE@	pwhash_scrypt$(EXEEXT) stream5$(EXEEXT) \
 @MINIMAL_FALSE@	stream6$(EXEEXT) pwhash_scrypt_ll$(EXEEXT) \
 @MINIMAL_FALSE@	scalarmult_ed25519$(EXEEXT) \
@@ -163,7 +164,7 @@ am__EXEEXT_3 = aead_aegis128l$(EXEEXT) aead_aegis256$(EXEEXT) \
 	kem_xwing$(EXEEXT) keygen$(EXEEXT) kx$(EXEEXT) \
 	metamorphic$(EXEEXT) misuse$(EXEEXT) onetimeauth$(EXEEXT) \
 	onetimeauth2$(EXEEXT) onetimeauth7$(EXEEXT) \
-	pqsign_slhdsa_sha2128s$(EXEEXT) pwhash_argon2i$(EXEEXT) \
+	pqsign_mldsa44$(EXEEXT) pwhash_argon2i$(EXEEXT) \
 	pwhash_argon2id$(EXEEXT) pwhash_argon2id2$(EXEEXT) \
 	randombytes$(EXEEXT) scalarmult$(EXEEXT) scalarmult2$(EXEEXT) \
 	scalarmult5$(EXEEXT) scalarmult6$(EXEEXT) scalarmult7$(EXEEXT) \
@@ -1276,7 +1277,7 @@ TESTS_TARGETS = aead_aegis128l aead_aegis256 aead_aes256gcm \
 	core5 core6 ed25519_convert generichash generichash2 \
 	generichash3 hash hash3 hash_sha3256 hash_sha3512 ipcrypt kdf \
 	kem kem_mlkem768 kem_xwing keygen kx metamorphic misuse \
-	onetimeauth onetimeauth2 onetimeauth7 pqsign_slhdsa_sha2128s \
+	onetimeauth onetimeauth2 onetimeauth7 pqsign_mldsa44 \
 	pwhash_argon2i pwhash_argon2id pwhash_argon2id2 randombytes \
 	scalarmult scalarmult2 scalarmult5 scalarmult6 scalarmult7 \
 	scalarmult8 secretbox secretbox2 secretbox7 secretbox8 \
@@ -2672,9 +2673,9 @@ onetimeauth7.log: onetimeauth7$(EXEEXT)
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
 	"$$tst" $(AM_TESTS_FD_REDIRECT)
-pqsign_slhdsa_sha2128s.log: pqsign_slhdsa_sha2128s$(EXEEXT)
-	@p='pqsign_slhdsa_sha2128s$(EXEEXT)'; \
-	b='pqsign_slhdsa_sha2128s'; \
+pqsign_mldsa44.log: pqsign_mldsa44$(EXEEXT)
+	@p='pqsign_mldsa44$(EXEEXT)'; \
+	b='pqsign_mldsa44'; \
 	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
@@ -2966,9 +2967,9 @@ kdf_hkdf4.log: kdf_hkdf4$(EXEEXT)
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
 	"$$tst" $(AM_TESTS_FD_REDIRECT)
-pqsign_mldsa44.log: pqsign_mldsa44$(EXEEXT)
-	@p='pqsign_mldsa44$(EXEEXT)'; \
-	b='pqsign_mldsa44'; \
+pqsign_slhdsa_sha2128s.log: pqsign_slhdsa_sha2128s$(EXEEXT)
+	@p='pqsign_slhdsa_sha2128s$(EXEEXT)'; \
+	b='pqsign_slhdsa_sha2128s'; \
 	$(am__check_pre) $(LOG_DRIVER) --test-name "$$f" \
 	--log-file $$b.log --trs-file $$b.trs \
 	$(am__common_driver_flags) $(AM_LOG_DRIVER_FLAGS) $(LOG_DRIVER_FLAGS) -- $(LOG_COMPILE) \
