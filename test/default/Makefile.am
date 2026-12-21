@@ -283,7 +283,7 @@ TESTS_TARGETS = \
 	onetimeauth \
 	onetimeauth2 \
 	onetimeauth7 \
-	pqsign_slhdsa_sha2128s \
+	pqsign_mldsa44 \
 	pwhash_argon2i \
 	pwhash_argon2id \
 	pwhash_argon2id2 \
@@ -660,7 +660,7 @@ TESTS_TARGETS += \
 	kdf_hkdf2 \
 	kdf_hkdf3 \
 	kdf_hkdf4 \
-	pqsign_mldsa44 \
+	pqsign_slhdsa_sha2128s \
 	pwhash_scrypt \
 	stream5 \
 	stream6 \
