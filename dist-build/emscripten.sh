@@ -180,7 +180,9 @@ if [ "$DIST" = yes ]; then
 
           Module.onRuntimeInitialized = function() {
             Object.keys(_Module).forEach(function(k) {
-              delete _Module[k];
+              if (k !== 'ready') {
+                delete _Module[k];
+              }
             });
             Object.keys(Module).forEach(function(k) {
               _Module[k] = Module[k];
