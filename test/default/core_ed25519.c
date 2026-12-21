@@ -360,8 +360,6 @@ main(void)
     for (i = 0; i < 1000; i++) {
         randombytes_buf(sc, crypto_core_ed25519_SCALARBYTES);
         randombytes_buf(sc2, crypto_core_ed25519_SCALARBYTES);
-        sc[crypto_core_ed25519_SCALARBYTES - 1] &= 0x7f;
-        sc2[crypto_core_ed25519_SCALARBYTES - 1] &= 0x7f;
         crypto_core_ed25519_scalar_add(sc3, sc, sc2);
         assert(!sodium_is_zero(sc, crypto_core_ed25519_SCALARBYTES));
         crypto_core_ed25519_scalar_sub(sc3, sc3, sc2);
