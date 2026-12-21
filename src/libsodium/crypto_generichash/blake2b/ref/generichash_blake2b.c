@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #include "blake2.h"
+#include "core.h"
 #include "crypto_generichash_blake2b.h"
 #include "private/common.h"
 #include "private/implementations.h"
@@ -104,7 +105,9 @@ int
 crypto_generichash_blake2b_final(crypto_generichash_blake2b_state *state,
                                  unsigned char *out, const size_t outlen)
 {
-    assert(outlen <= UINT8_MAX);
+    if (outlen > BLAKE2B_OUTBYTES) {
+        sodium_misuse();
+    }
     return blake2b_final((blake2b_state *) (void *) state,
                          (uint8_t *) out, (uint8_t) outlen);
 }

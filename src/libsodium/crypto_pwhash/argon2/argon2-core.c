@@ -147,9 +147,7 @@ free_memory(block_region *region)
 {
     if (region != NULL && region->base != NULL) {
 #if defined(MAP_ANON) && defined(HAVE_MMAP)
-        if (munmap(region->base, region->size)) {
-            return; /* LCOV_EXCL_LINE */
-        }
+        (void) munmap(region->base, region->size);
 #else
         free(region->base);
 #endif

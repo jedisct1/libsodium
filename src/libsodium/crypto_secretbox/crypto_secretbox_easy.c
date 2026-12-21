@@ -126,6 +126,7 @@ crypto_secretbox_open_detached(unsigned char *m, const unsigned char *c,
     crypto_stream_salsa20_xor(block0, block0, 64, n + 16, subkey);
     if (crypto_onetimeauth_poly1305_verify(mac, c, clen, block0) != 0) {
         sodium_memzero(subkey, sizeof subkey);
+        sodium_memzero(block0, sizeof block0);
         return -1;
     }
     if (m == NULL) {

@@ -32,7 +32,7 @@ SODIUM_EXPORT
 int crypto_kdf_hkdf_sha512_extract(unsigned char prk[crypto_kdf_hkdf_sha512_KEYBYTES],
                                    const unsigned char *salt, size_t salt_len,
                                    const unsigned char *ikm, size_t ikm_len)
-            __attribute__ ((nonnull(1)));
+            __attribute__ ((nonnull(1, 4)));
 
 SODIUM_EXPORT
 void crypto_kdf_hkdf_sha512_keygen(unsigned char prk[crypto_kdf_hkdf_sha512_KEYBYTES])

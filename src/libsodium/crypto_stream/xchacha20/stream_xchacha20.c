@@ -6,6 +6,7 @@
 #include "crypto_stream_xchacha20.h"
 #include "private/common.h"
 #include "randombytes.h"
+#include "utils.h"
 
 size_t
 crypto_stream_xchacha20_keybytes(void)
@@ -30,6 +31,7 @@ crypto_stream_xchacha20(unsigned char *c, unsigned long long clen,
                         const unsigned char *n, const unsigned char *k)
 {
     unsigned char k2[crypto_core_hchacha20_OUTPUTBYTES];
+    int           ret;
 
     crypto_core_hchacha20(k2, n, k, NULL);
     COMPILER_ASSERT(crypto_stream_chacha20_KEYBYTES <= sizeof k2);
@@ -37,8 +39,11 @@ crypto_stream_xchacha20(unsigned char *c, unsigned long long clen,
                     crypto_stream_xchacha20_NONCEBYTES -
                     crypto_core_hchacha20_INPUTBYTES);
 
-    return crypto_stream_chacha20(c, clen, n + crypto_core_hchacha20_INPUTBYTES,
-                                  k2);
+    ret = crypto_stream_chacha20(c, clen, n + crypto_core_hchacha20_INPUTBYTES,
+                                 k2);
+    sodium_memzero(k2, sizeof k2);
+
+    return ret;
 }
 
 int
@@ -47,10 +52,14 @@ crypto_stream_xchacha20_xor_ic(unsigned char *c, const unsigned char *m,
                                uint64_t ic, const unsigned char *k)
 {
     unsigned char k2[crypto_core_hchacha20_OUTPUTBYTES];
+    int           ret;
 
     crypto_core_hchacha20(k2, n, k, NULL);
-    return crypto_stream_chacha20_xor_ic(
+    ret = crypto_stream_chacha20_xor_ic(
         c, m, mlen, n + crypto_core_hchacha20_INPUTBYTES, ic, k2);
+    sodium_memzero(k2, sizeof k2);
+
+    return ret;
 }
 
 int
