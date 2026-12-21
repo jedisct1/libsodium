@@ -127,6 +127,8 @@ elseif(WIN32)
 
     if(MSVC_VERSION LESS 1900)
       math(EXPR _VS_VERSION "${MSVC_VERSION} / 10 - 60")
+    elseif(MSVC_VERSION GREATER 1939 AND MSVC_VERSION LESS 1950)
+      set(_VS_VERSION 143)
     else()
       math(EXPR _VS_VERSION "${MSVC_VERSION} / 10 - 50")
     endif()
