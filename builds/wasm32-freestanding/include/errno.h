@@ -5,26 +5,32 @@
 extern "C" {
 #endif
 
+#ifdef __wasip3__
+int *__errno_location(void);
+# define errno (*__errno_location())
+#else
 extern int errno;
+#endif
 
 #ifdef __cplusplus
 }
 #endif
 
-#define EPERM     1
-#define ENOENT    2
-#define EINTR     4
-#define EIO       5
-#define ENXIO     6
-#define EAGAIN    11
-#define ENOMEM    12
-#define EEXIST    17
-#define EINVAL    22
-#define EFBIG     27
-#define ERANGE    34
-#define ENOSYS    38
-#define EBADMSG   74
-#define EOVERFLOW 75
-#define ENOTSUP   95
+/* These values must match the ones from the WASI libc */
+#define EAGAIN    6
+#define EBADMSG   9
+#define EEXIST    20
+#define EFBIG     22
+#define EINTR     27
+#define EINVAL    28
+#define EIO       29
+#define ENOENT    44
+#define ENOMEM    48
+#define ENOSYS    52
+#define ENOTSUP   58
+#define ENXIO     60
+#define EOVERFLOW 61
+#define EPERM     63
+#define ERANGE    68
 
 #endif
