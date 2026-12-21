@@ -611,7 +611,7 @@ _sodium_malloc(const size_t size)
     size_t         total_size;
     size_t         unprotected_size;
 
-    if (size >= (size_t) SIZE_MAX - page_size * 4U) {
+    if (size >= (size_t) SIZE_MAX - (sizeof canary) - page_size * 4U) {
         errno = ENOMEM;
         return NULL;
     }

@@ -171,7 +171,7 @@ int sodium_pad(size_t *padded_buflen_p, unsigned char *buf, size_t unpadded_bufl
 
 SODIUM_EXPORT
 int sodium_unpad(size_t *unpadded_buflen_p, const unsigned char *buf, size_t padded_buflen,
-                 size_t blocksize) __attribute__((nonnull(2)));
+                 size_t blocksize) __attribute__((nonnull(1, 2)));
 
 /* -------- */
 

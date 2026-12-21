@@ -57,7 +57,7 @@ crypto_sign_edwards25519sha512batch(unsigned char       *sm,
     crypto_hash_sha512_final(&hs, hram);
     sc25519_reduce(hram);
     sc25519_muladd(sig + 32, hram, nonce, sk);
-    sodium_memzero(hram, sizeof hram);
+    sodium_memzero(nonce, sizeof nonce);
     memmove(sm + 32, m, (size_t) mlen);
     memcpy(sm, sig, 32);
     memcpy(sm + 32 + mlen, sig + 32, 32);

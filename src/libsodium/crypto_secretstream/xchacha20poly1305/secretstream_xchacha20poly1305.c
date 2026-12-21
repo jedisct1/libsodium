@@ -104,6 +104,7 @@ crypto_secretstream_xchacha20poly1305_rekey
         STATE_INONCE(state)[i] =
             new_key_and_inonce[crypto_stream_chacha20_ietf_KEYBYTES + i];
     }
+    sodium_memzero(new_key_and_inonce, sizeof new_key_and_inonce);
     _crypto_secretstream_xchacha20poly1305_counter_reset(state);
 }
 
@@ -242,7 +243,9 @@ crypto_secretstream_xchacha20poly1305_pull
     }
 
     ACQUIRE_FENCE;
-    crypto_stream_chacha20_ietf_xor_ic(m, c, mlen, state->nonce, 2U, state->k);
+    if (mlen > 0U) {
+        crypto_stream_chacha20_ietf_xor_ic(m, c, mlen, state->nonce, 2U, state->k);
+    }
     XOR_BUF(STATE_INONCE(state), mac,
             crypto_secretstream_xchacha20poly1305_INONCEBYTES);
     sodium_increment(STATE_COUNTER(state),
