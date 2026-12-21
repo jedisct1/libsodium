@@ -33,6 +33,12 @@
     has been improved.
   - Zig builds on Linux targeting the baseline CPU now detect ARM CPU
     features, enabling hardware acceleration.
+  - The XCFramework build script now skips the legacy 32-bit watchOS
+    slices when the installed Xcode version can no longer link them.
+  - A conflict with the `__cpuid()` macro from `<cpuid.h>` when compiling
+    with clang in Visual Studio compatibility mode has been resolved.
+  - Support for midipix has been added.
+  - Thread support is now properly detected on Solaris 11.4.
 
 * Version 1.0.22
   This point release includes all the changes from 1.0.21-stable, plus:
