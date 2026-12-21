@@ -599,7 +599,7 @@ aes_gcm_encrypt_generic(const State *st, GHash *sth, unsigned char mac[ABYTES], 
 
     /* Authenticate both the last block of the message and the final block */
 
-    final_block = REV128(SET64x2(ad_len * 8, src_len * 8));
+    final_block = REV128(SET64x2((uint64_t) ad_len * 8, (uint64_t) src_len * 8));
     STORE32_BE(counter_ + NPUBBYTES, 1);
     encrypt(st, mac, counter_);
     left = src_len - i;
@@ -744,7 +744,7 @@ aes_gcm_decrypt_generic(const State *st, GHash *sth, unsigned char mac[ABYTES], 
 
     /* Authenticate both the last block of the message and the final block */
 
-    final_block = REV128(SET64x2(ad_len * 8, src_len * 8));
+    final_block = REV128(SET64x2((uint64_t) ad_len * 8, (uint64_t) src_len * 8));
     STORE32_BE(counter_ + NPUBBYTES, 1);
     encrypt(st, mac, counter_);
     left = src_len - i;
@@ -933,7 +933,7 @@ crypto_aead_aes256gcm_verify_mac(unsigned char *nsec, const unsigned char *c,
         memcpy(pad, c + c_len - left, left);
         gh_ad_blocks(st, &sth, pad, sizeof pad);
     }
-    final_block = REV128(SET64x2(ad_len * 8, c_len * 8));
+    final_block = REV128(SET64x2((uint64_t) ad_len * 8, (uint64_t) c_len * 8));
     STORE32_BE(j + NPUBBYTES, 1);
     encrypt(st, computed_mac, j);
     STORE128(last_block, final_block);
