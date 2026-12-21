@@ -98,7 +98,8 @@ swift_module_map() {
 # when multiple xcframeworks are used together (see swift-sodium issue #276)
 reorganize_headers() {
   local include_dir="$1"
-  if [ -d "$include_dir" ] && [ ! -d "$include_dir/Clibsodium" ]; then
+  if [ -d "$include_dir" ]; then
+    rm -rf -- "$include_dir/Clibsodium"
     mkdir -p "$include_dir/Clibsodium"
     # Move all files and directories (except Clibsodium itself) into Clibsodium/
     for item in "$include_dir"/*; do
