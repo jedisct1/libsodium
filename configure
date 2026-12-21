@@ -6026,6 +6026,47 @@ esac
 fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
 
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking if we are using CompCert" >&5
+printf %s "checking if we are using CompCert... " >&6; }
+cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#ifndef __COMPCERT__
+# error __COMPCERT__ is not defined
+#endif
+
+int
+main (void)
+{
+
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"
+then :
+  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: yes" >&5
+printf '%s\n' "yes" >&6; }
+   using_compcert="yes"
+   enable_asm="no"
+   CFLAGS="$CFLAGS -fstruct-passing"
+      if test "x$PTHREAD_CFLAGS$PTHREAD_LIBS" = "x"
+then :
+
+     PTHREAD_CFLAGS="-D_REENTRANT"
+     PTHREAD_LIBS="-lpthread"
+
+fi
+   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: WARNING: compiling with CompCert - asm implementations disabled" >&5
+printf '%s\n' "$as_me: WARNING: compiling with CompCert - asm implementations disabled" >&2;}
+else case e in #(
+  e) using_compcert="no"
+   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf '%s\n' "no" >&6; } ;;
+esac
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+
 # Check whether --enable-pie was given.
 if test ${enable_pie+y}
 then :
@@ -20296,38 +20337,10 @@ CC=$lt_save_CC
 
 
 
-{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking if we are using CompCert" >&5
-printf %s "checking if we are using CompCert... " >&6; }
-cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-
-#ifndef __COMPCERT__
-# error __COMPCERT__ is not defined
-#endif
-
-int
-main (void)
-{
-
-  ;
-  return 0;
-}
-_ACEOF
-if ac_fn_c_try_compile "$LINENO"
+if test "x$using_compcert" = "xyes"
 then :
-  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf '%s\n' "yes" >&6; }
-   lt_prog_compiler_wl='-Wl,'
-   enable_asm="no"
-   CFLAGS="$CFLAGS -fstruct-passing"
-   { printf '%s\n' "$as_me:${as_lineno-$LINENO}: WARNING: compiling with CompCert - asm implementations disabled" >&5
-printf '%s\n' "$as_me: WARNING: compiling with CompCert - asm implementations disabled" >&2;}
-else case e in #(
-  e) { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf '%s\n' "no" >&6; } ;;
-esac
+  lt_prog_compiler_wl='-Wl,'
 fi
-rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
 
 
 
@@ -22473,9 +22486,11 @@ printf '%s\n' "yes" >&6; }
 
 printf '%s\n' "#define HAVE_INLINE_ASM 1" >>confdefs.h
 
-  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: no" >&5
+else case e in #(
+  e) { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: no" >&5
 printf '%s\n' "no" >&6; }
-
+ ;;
+esac
 fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam \
     conftest$ac_exeext conftest.$ac_ext
