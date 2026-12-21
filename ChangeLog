@@ -10,6 +10,8 @@
   - Support for WebAssembly/WASI and the `-Dwasm_max_memory` option have
     been removed. Zig builds target `wasm32-freestanding` instead.
   - Building with `zig build` now requires Zig 0.17 or later.
+  - JavaScript: 64-bit arguments of the exported WebAssembly functions
+    are now BigInt values. libsodium.js wrappers 0.9.0+ are required.
 
 * Version 1.0.22-stable
   - `sodium_misuse()` no longer invokes an application-provided misuse
