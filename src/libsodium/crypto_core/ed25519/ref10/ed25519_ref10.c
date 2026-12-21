@@ -2650,7 +2650,6 @@ fe25519_reduce64(fe25519 fe_f, const unsigned char h[64])
     unsigned char fl[32];
     unsigned char gl[32];
     fe25519       fe_g;
-    size_t        i;
 
     memcpy(fl, h, 32);
     memcpy(gl, h + 32, 32);
@@ -2660,9 +2659,8 @@ fe25519_reduce64(fe25519 fe_f, const unsigned char h[64])
     fe25519_frombytes(fe_g, gl);
     fe_f[0] += (((h[31] >> 5) ^ optblocker_u8) >> 2) * 19 +
      (((h[63] >> 5) ^ optblocker_u8) >> 2) * 722;
-    for (i = 0; i < sizeof (fe25519) / sizeof fe_f[0]; i++) {
-        fe_f[i] += 38 * fe_g[i];
-    }
+    fe25519_mul32(fe_g, fe_g, 38);
+    fe25519_add(fe_f, fe_f, fe_g);
     fe25519_reduce(fe_f, fe_f);
 }
 
