@@ -108,6 +108,25 @@ AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
    AC_MSG_WARN([compiling with FilC - asm implementations disabled])],
   [AC_MSG_RESULT(no)])
 
+AC_MSG_CHECKING([if we are using CompCert])
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
+#ifndef __COMPCERT__
+# error __COMPCERT__ is not defined
+#endif
+]], [[]])],
+  [AC_MSG_RESULT(yes)
+   using_compcert="yes"
+   enable_asm="no"
+   CFLAGS="$CFLAGS -fstruct-passing"
+   dnl CompCert rejects -pthread, and AX_PTHREAD requires _REENTRANT
+   AS_IF([test "x$PTHREAD_CFLAGS$PTHREAD_LIBS" = "x"], [
+     PTHREAD_CFLAGS="-D_REENTRANT"
+     PTHREAD_LIBS="-lpthread"
+   ])
+   AC_MSG_WARN([compiling with CompCert - asm implementations disabled])],
+  [using_compcert="no"
+   AC_MSG_RESULT(no)])
+
 AC_ARG_ENABLE(pie,
 [AS_HELP_STRING(--disable-pie,Do not produce position independent executables)],
  enable_pie=$enableval, enable_pie="maybe")
@@ -402,19 +421,8 @@ AS_IF([test "x$with_threads" = "xyes"], [
 
 LT_INIT
 
-dnl CompCert compiler support
-AC_MSG_CHECKING([if we are using CompCert])
-AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
-#ifndef __COMPCERT__
-# error __COMPCERT__ is not defined
-#endif
-]], [[]])],
-  [AC_MSG_RESULT(yes)
-   lt_prog_compiler_wl='-Wl,'
-   enable_asm="no"
-   CFLAGS="$CFLAGS -fstruct-passing"
-   AC_MSG_WARN([compiling with CompCert - asm implementations disabled])],
-  [AC_MSG_RESULT(no)])
+dnl libtool doesn't know how CompCert passes flags to the linker
+AS_IF([test "x$using_compcert" = "xyes"], [lt_prog_compiler_wl='-Wl,'])
 
 AC_SUBST(LIBTOOL_DEPS)
 
@@ -774,7 +782,7 @@ int *pnt = &a;
 __asm__ __volatile__ ("" : : "r"(pnt) : "memory");
 ]])],
   [AC_MSG_RESULT(yes)
-   AC_DEFINE([HAVE_INLINE_ASM], [1], [inline asm code can be used])]
+   AC_DEFINE([HAVE_INLINE_ASM], [1], [inline asm code can be used])],
   [AC_MSG_RESULT(no)]
 )
 
