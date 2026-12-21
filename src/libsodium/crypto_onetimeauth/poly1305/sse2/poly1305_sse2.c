@@ -118,7 +118,7 @@ poly1305_init_ext(poly1305_state_internal_t *st, const unsigned char key[32],
     /* H = 0 */
     _mm_storeu_si128((xmmi *) (void *) &st->H.hh[0], _mm_setzero_si128());
     _mm_storeu_si128((xmmi *) (void *) &st->H.hh[4], _mm_setzero_si128());
-    _mm_storeu_si128((xmmi *) (void *) &st->H.hh[8], _mm_setzero_si128());
+    _mm_storel_epi64((xmmi *) (void *) &st->H.hh[8], _mm_setzero_si128());
 
     /* clamp key */
     memcpy(&t0, key, 8);
@@ -242,7 +242,7 @@ poly1305_blocks(poly1305_state_internal_t *st, const unsigned char *m,
     } else {
         T0 = _mm_loadu_si128((const xmmi *) (const void *) &st->H.hh[0]);
         T1 = _mm_loadu_si128((const xmmi *) (const void *) &st->H.hh[4]);
-        T2 = _mm_loadu_si128((const xmmi *) (const void *) &st->H.hh[8]);
+        T2 = _mm_loadl_epi64((const xmmi *) (const void *) &st->H.hh[8]);
         H0 = _mm_shuffle_epi32(T0, _MM_SHUFFLE(1, 1, 0, 0));
         H1 = _mm_shuffle_epi32(T0, _MM_SHUFFLE(3, 3, 2, 2));
         H2 = _mm_shuffle_epi32(T1, _MM_SHUFFLE(1, 1, 0, 0));
