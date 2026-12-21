@@ -224,7 +224,6 @@ crypto_pwhash_scryptsalsa208sha256_str(
                   crypto_pwhash_scryptsalsa208sha256_STRBYTES) == NULL) {
         /* LCOV_EXCL_START */
         escrypt_free_local(&escrypt_local);
-        errno = EINVAL;
         return -1;
         /* LCOV_EXCL_STOP */
     }
@@ -256,6 +255,7 @@ crypto_pwhash_scryptsalsa208sha256_str_verify(
     }
     if (sodium_strnlen(str, crypto_pwhash_scryptsalsa208sha256_STRBYTES) !=
         crypto_pwhash_scryptsalsa208sha256_STRBYTES - 1U) {
+        errno = EINVAL;
         return -1;
     }
     if (escrypt_init_local(&escrypt_local) != 0) {
