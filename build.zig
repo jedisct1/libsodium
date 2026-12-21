@@ -112,6 +112,7 @@ fn initLibConfig(b: *std.Build, target: std.Build.ResolvedTarget, lib: *Compile)
             lib.root_module.addCMacro("HAVE_CATCHABLE_ABRT", "1");
             lib.root_module.addCMacro("HAVE_CATCHABLE_SEGV", "1");
             lib.root_module.addCMacro("HAVE_CLOCK_GETTIME", "1");
+            lib.root_module.addCMacro("HAVE_ELF_AUX_INFO", "1");
             lib.root_module.addCMacro("HAVE_GETPID", "1");
             lib.root_module.addCMacro("HAVE_MADVISE", "1");
             lib.root_module.addCMacro("HAVE_MLOCK", "1");
@@ -123,6 +124,7 @@ fn initLibConfig(b: *std.Build, target: std.Build.ResolvedTarget, lib: *Compile)
             lib.root_module.addCMacro("HAVE_PTHREAD", "1");
             lib.root_module.addCMacro("HAVE_RAISE", "1");
             lib.root_module.addCMacro("HAVE_SYSCONF", "1");
+            lib.root_module.addCMacro("HAVE_SYS_AUXV_H", "1");
             lib.root_module.addCMacro("HAVE_SYS_MMAN_H", "1");
             lib.root_module.addCMacro("HAVE_SYS_PARAM_H", "1");
             lib.root_module.addCMacro("HAVE_SYS_RANDOM_H", "1");
