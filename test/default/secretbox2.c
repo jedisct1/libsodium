@@ -46,6 +46,7 @@ main(void)
         }
         printf("\n");
     }
+    assert(crypto_secretbox_open(NULL, c, 163, nonce, firstkey) == 0);
     assert(crypto_secretbox_open(m, c, 31, nonce, firstkey) == -1);
     assert(crypto_secretbox_open(m, c, 16, nonce, firstkey) == -1);
     assert(crypto_secretbox_open(m, c, 1, nonce, firstkey) == -1);
