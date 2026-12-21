@@ -74,6 +74,7 @@ int crypto_secretstream_xchacha20poly1305_init_push
     const unsigned char k[crypto_secretstream_xchacha20poly1305_KEYBYTES])
             __attribute__ ((nonnull));
 
+/* m and c must not overlap: in-place encryption is not supported */
 SODIUM_EXPORT
 int crypto_secretstream_xchacha20poly1305_push
    (crypto_secretstream_xchacha20poly1305_state *state,
@@ -89,6 +90,7 @@ int crypto_secretstream_xchacha20poly1305_init_pull
     const unsigned char k[crypto_secretstream_xchacha20poly1305_KEYBYTES])
             __attribute__ ((nonnull));
 
+/* m and c must not overlap: in-place decryption is not supported */
 SODIUM_EXPORT
 int crypto_secretstream_xchacha20poly1305_pull
    (crypto_secretstream_xchacha20poly1305_state *state,
