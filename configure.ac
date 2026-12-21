@@ -148,7 +148,7 @@ AC_ARG_ENABLE(minimal,
   AS_IF([test "x$enableval" = "xyes"], [
     enable_minimal="yes"
     SODIUM_LIBRARY_MINIMAL_DEF="#define SODIUM_LIBRARY_MINIMAL 1"
-    AC_DEFINE([MINIMAL], [1], [Define for a minimal build, without deprecated functions and functions that high-level APIs depend on])
+    AC_DEFINE([MINIMAL], [1], [Define for a minimal build, without functions that high-level APIs depend on])
   ], [
     enable_minimal="no"
   ])
@@ -355,7 +355,6 @@ AS_CASE([$host_os],
 ])
 
 AX_CHECK_COMPILE_FLAG([$CFLAGS -Wall], [CWFLAGS="$CFLAGS -Wall"])
-AX_CHECK_COMPILE_FLAG([$CFLAGS -Wno-deprecated-declarations], [CFLAGS="$CFLAGS -Wno-deprecated-declarations"])
 AX_CHECK_COMPILE_FLAG([$CFLAGS -Wno-unknown-pragmas], [CFLAGS="$CFLAGS -Wno-unknown-pragmas"])
 
 AC_ARG_VAR([CWFLAGS], [compilation flags for generating extra warnings])

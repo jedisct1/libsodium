@@ -54,7 +54,7 @@ echo "that didn't exist in the specified minimum iOS version level."
 echo "They can be safely ignored."
 echo
 echo "Define the LIBSODIUM_MINIMAL_BUILD environment variable to build a"
-echo "library without deprecated/undocumented/low-level functions."
+echo "library without undocumented/low-level functions."
 echo
 echo "Define the LIBSODIUM_SKIP_SIMULATORS environment variable to skip building"
 echo "the simulators libraries (iOS, watchOS, tvOS, visionOS simulators)."

@@ -12,7 +12,6 @@ for macro in $(grep -Er '#define crypto_.*BYTES(_[A-Z]+)? ' src/libsodium/includ
 done
 echo "return 0; }" >> "$CT"
 
-CPPFLAGS="${CPPFLAGS} -Wno-deprecated-declarations"
 CPPFLAGS="${CPPFLAGS} -Isrc/libsodium/include"
 LDFLAGS="${LDFLAGS} -Lsrc/libsodium/.libs"
 ${CC:-cc} "$CT" $CPPFLAGS $CFLAGS $LDFLAGS -lsodium || exit 1

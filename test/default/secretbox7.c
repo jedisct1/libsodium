@@ -14,15 +14,15 @@ main(void)
     size_t mlen;
     size_t i;
 
-    for (mlen = 0; mlen < 1000 && mlen + crypto_secretbox_ZEROBYTES < sizeof m;
+    for (mlen = 0; mlen < 1000 && mlen + crypto_secretbox_MACBYTES < sizeof c;
          ++mlen) {
         crypto_secretbox_keygen(k);
         randombytes_buf(n, crypto_secretbox_NONCEBYTES);
-        randombytes_buf(m + crypto_secretbox_ZEROBYTES, mlen);
-        crypto_secretbox(c, m, mlen + crypto_secretbox_ZEROBYTES, n, k);
-        if (crypto_secretbox_open(m2, c, mlen + crypto_secretbox_ZEROBYTES, n,
-                                  k) == 0) {
-            for (i = 0; i < mlen + crypto_secretbox_ZEROBYTES; ++i) {
+        randombytes_buf(m, mlen);
+        crypto_secretbox_easy(c, m, mlen, n, k);
+        if (crypto_secretbox_open_easy(m2, c, mlen + crypto_secretbox_MACBYTES,
+                                       n, k) == 0) {
+            for (i = 0; i < mlen; ++i) {
                 if (m2[i] != m[i]) {
                     printf("bad decryption\n");
                     break;

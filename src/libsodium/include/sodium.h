@@ -21,7 +21,6 @@
 #include "sodium/crypto_core_keccak1600.h"
 #include "sodium/crypto_core_salsa20.h"
 #include "sodium/crypto_core_salsa2012.h"
-#include "sodium/crypto_core_salsa208.h"
 #include "sodium/crypto_generichash.h"
 #include "sodium/crypto_generichash_blake2b.h"
 #include "sodium/crypto_hash.h"
@@ -78,7 +77,6 @@
 # include "sodium/crypto_secretbox_xchacha20poly1305.h"
 # include "sodium/crypto_pwhash_scryptsalsa208sha256.h"
 # include "sodium/crypto_stream_salsa2012.h"
-# include "sodium/crypto_stream_salsa208.h"
 # include "sodium/crypto_stream_xchacha20.h"
 #endif
 

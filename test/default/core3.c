@@ -77,26 +77,8 @@ main(void)
         printf("%02x", h[i]);
     }
     printf("\n");
-
-    pos = 0;
-    do {
-        do {
-            crypto_core_salsa208(output + pos, in, secondkey, c);
-            pos += 64;
-            in[8]++;
-        } while (in[8] != 0);
-        in[9]++;
-    } while (in[9] != 0);
-
-    crypto_hash_sha256(h, output, output_len);
-
-    for (i = 0; i < 32; ++i) {
-        printf("%02x", h[i]);
-    }
-    printf("\n");
 #else
-    printf("a4e3147dddd2ba7775939b50208a22eb3277d4e4bad8a1cfbc999c6bd392b638\n"
-           "017421baa9959cbe894bd003ec87938254f47c1e757eb66cf89c353d0c2b68de\n");
+    printf("a4e3147dddd2ba7775939b50208a22eb3277d4e4bad8a1cfbc999c6bd392b638\n");
 #endif
 
     sodium_free(h);

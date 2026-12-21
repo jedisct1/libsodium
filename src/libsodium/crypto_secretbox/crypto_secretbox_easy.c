@@ -15,6 +15,8 @@
 
 #define STREAM_POLY1305_CHUNK 131072
 
+#define crypto_secretbox_ZEROBYTES 32U
+
 int
 crypto_secretbox_detached(unsigned char *c, unsigned char *mac,
                           const unsigned char *m,
