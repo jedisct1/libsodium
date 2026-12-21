@@ -9,7 +9,6 @@
 #include "argon2-core.h"
 #include "argon2-encoding.h"
 #include "argon2.h"
-#include "crypto_pwhash.h"
 #include "crypto_pwhash_argon2i.h"
 #include "crypto_pwhash_argon2id.h"
 #include "private/common.h"
@@ -253,7 +252,7 @@ _needs_rehash(const char *str, unsigned long long opslimit, size_t memlimit,
     fodder_len = strlen(str);
     memlimit /= 1024U;
     if (opslimit > UINT32_MAX || memlimit > UINT32_MAX ||
-        fodder_len >= crypto_pwhash_STRBYTES) {
+        fodder_len > UINT32_MAX) {
         errno = EINVAL;
         return -1;
     }
