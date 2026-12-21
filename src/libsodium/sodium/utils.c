@@ -253,7 +253,7 @@ sodium_compare(const unsigned char *b1_, const unsigned char *b2_, size_t len)
         gt |= (((unsigned int) x2 - (unsigned int) x1) >> 8) & eq;
         eq &= (((unsigned int) (x2 ^ x1)) - 1) >> 8;
     }
-    return (int) (gt + gt + eq) - 1;
+    return (int) ((gt << 1) + eq) - 1;
 }
 
 int
