@@ -12,10 +12,8 @@ export LDFLAGS="-sALLOW_TABLE_GROWTH"
 export LDFLAGS="${LDFLAGS} -s ALLOW_MEMORY_GROWTH=1"
 export LDFLAGS="${LDFLAGS} -s SINGLE_FILE=1 -s SINGLE_FILE_BINARY_ENCODE=0"
 export LDFLAGS="${LDFLAGS} -s ASSERTIONS=0"
-export LDFLAGS="${LDFLAGS} -s DISABLE_EXCEPTION_CATCHING=1"
 export LDFLAGS="${LDFLAGS} -s NODEJS_CATCH_EXIT=0"
 export LDFLAGS="${LDFLAGS} -s NODEJS_CATCH_REJECTION=0"
-export LDFLAGS="${LDFLAGS} -s WASM_BIGINT=0"
 export LDFLAGS="${LDFLAGS} -s EXPORTED_RUNTIME_METHODS=${EXPORTED_RUNTIME_METHODS}"
 
 # Parse arguments
@@ -121,7 +119,7 @@ if [ "$DIST" = yes ]; then
   emmake make $MAKE_FLAGS install || exit 1
 
   # Build asm.js fallback (without SIMD)
-  emccLibsodium "${PREFIX}/lib/libsodium.asm.tmp.js" -Oz -s WASM=0 $LDFLAGS_JS
+  emccLibsodium "${PREFIX}/lib/libsodium.asm.tmp.js" -Oz -s WASM=0 -Wno-deprecated $LDFLAGS_JS
 
   if [ "$ENABLE_SIMD" = "yes" ]; then
     # Rebuild with SIMD for WASM
