@@ -1295,6 +1295,18 @@ int main(void)
     if (memcmp(extracted_pk, pk, crypto_sign_ed25519_PUBLICKEYBYTES) != 0) {
         printf("crypto_sign_ed25519_sk_to_pk() failure\n");
     }
+    memcpy(skpk, keypair_seed, crypto_sign_SEEDBYTES);
+    if (crypto_sign_seed_keypair(extracted_pk, skpk, skpk) != 0 ||
+        memcmp(extracted_pk, pk, sizeof pk) != 0 ||
+        memcmp(skpk, sk, sizeof sk) != 0) {
+        printf("crypto_sign_seed_keypair() failure with the seed in sk\n");
+    }
+    memcpy(extracted_pk, keypair_seed, crypto_sign_SEEDBYTES);
+    if (crypto_sign_seed_keypair(extracted_pk, skpk, extracted_pk) != 0 ||
+        memcmp(extracted_pk, pk, sizeof pk) != 0 ||
+        memcmp(skpk, sk, sizeof sk) != 0) {
+        printf("crypto_sign_seed_keypair() failure with the seed in pk\n");
+    }
     sodium_bin2hex(pk_hex, sizeof pk_hex, pk, sizeof pk);
     sodium_bin2hex(sk_hex, sizeof sk_hex, sk, sizeof sk);
 
