@@ -402,6 +402,9 @@ str_tests(void)
     assert(crypto_pwhash_argon2i_str_needs_rehash("", OPSLIMIT, MEMLIMIT) == -1);
     assert(crypto_pwhash_argon2i_str_needs_rehash(str_out + 1,
                                                   OPSLIMIT, MEMLIMIT) == -1);
+    assert(crypto_pwhash_str_needs_rehash(str_out, OPSLIMIT, MEMLIMIT) == 1);
+    assert(crypto_pwhash_str_needs_rehash(crypto_pwhash_argon2i_STRPREFIX,
+                                          OPSLIMIT, MEMLIMIT) == -1);
     sodium_free(salt);
     sodium_free(str_out);
     sodium_free(str_out2);

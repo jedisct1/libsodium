@@ -199,7 +199,10 @@ crypto_pwhash_str_needs_rehash(const char * str,
     }
     if (strncmp(str, crypto_pwhash_argon2i_STRPREFIX,
                 sizeof crypto_pwhash_argon2i_STRPREFIX - 1) == 0) {
-        return crypto_pwhash_argon2i_str_needs_rehash(str, opslimit, memlimit);
+        if (crypto_pwhash_argon2i_str_needs_rehash(str, opslimit, memlimit) < 0) {
+            return -1;
+        }
+        return 1; /* Argon2i is not the default algorithm any more */
     }
     errno = EINVAL;
 
