@@ -13,17 +13,19 @@ int
 crypto_sign_ed25519_seed_keypair(unsigned char *pk, unsigned char *sk,
                                  const unsigned char *seed)
 {
-    ge25519_p3 A;
+    unsigned char az[64];
+    ge25519_p3    A;
 
-    crypto_hash_sha512(sk, seed, 32);
-    sk[0] &= 248;
-    sk[31] &= 127;
-    sk[31] |= 64;
+    crypto_hash_sha512(az, seed, 32);
+    az[0] &= 248;
+    az[31] &= 127;
+    az[31] |= 64;
 
-    ge25519_scalarmult_base(&A, sk);
-    ge25519_p3_tobytes(pk, &A);
+    ge25519_scalarmult_base(&A, az);
+    sodium_memzero(az, sizeof az);
 
     memmove(sk, seed, 32);
+    ge25519_p3_tobytes(pk, &A);
     memmove(sk + 32, pk, 32);
 
     return 0;
