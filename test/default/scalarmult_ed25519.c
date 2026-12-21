@@ -55,6 +55,14 @@ main(void)
     if (crypto_scalarmult_ed25519_noclamp(q2, n, p) != -1) {
         printf("crypto_scalarmult_ed25519_noclamp(0) passed\n");
     }
+    memset(q, 0, crypto_scalarmult_ed25519_BYTES);
+    if (crypto_scalarmult_ed25519_base(q, q) != -1) {
+        printf("crypto_scalarmult_ed25519_base(0) passed in place\n");
+    }
+    memset(q, 0, crypto_scalarmult_ed25519_BYTES);
+    if (crypto_scalarmult_ed25519(q, q, p) != -1) {
+        printf("crypto_scalarmult_ed25519(0) passed in place\n");
+    }
 
     n[0] = 1;
     if (crypto_scalarmult_ed25519_base(q, n) != 0) {
