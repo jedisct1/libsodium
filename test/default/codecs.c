@@ -266,6 +266,11 @@ main(void)
         sodium_free(b64_);
     }
 
+#if SIZE_MAX > 0xFFFFFFFFULL
+    assert(sodium_base64_ENCODED_LEN((uint32_t) 0xC0000000U, sodium_base64_VARIANT_ORIGINAL) ==
+           sodium_base64_encoded_len(0xC0000000U, sodium_base64_VARIANT_ORIGINAL));
+#endif
+
     {
         unsigned char ip_bytes[16];
         unsigned char ip_expected[16];
