@@ -15,6 +15,7 @@
     <Copyright>&#169; $([System.DateTime]::UtcNow.ToString(yyyy)) Frank Denis</Copyright>
     <PackageLicenseExpression>ISC</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://libsodium.org/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/jedisct1/libsodium.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -22,6 +23,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="README.md" PackagePath="" />
     <Content Include="LICENSE" PackagePath="" />
     <Content Include="AUTHORS" PackagePath="" />
     <Content Include="ChangeLog" PackagePath="" />

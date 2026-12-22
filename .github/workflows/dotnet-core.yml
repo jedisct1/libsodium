@@ -280,7 +280,7 @@ jobs:
           path: .libsodium-pack/runtimes/android-x86/native/
 
       - name: Copy files
-        run: cp AUTHORS ChangeLog LICENSE packaging/dotnet-core/libsodium.pkgproj .libsodium-pack/
+        run: cp AUTHORS ChangeLog LICENSE packaging/dotnet-core/README.md packaging/dotnet-core/libsodium.pkgproj .libsodium-pack/
 
       - name: Create NuGet package
         run: dotnet pack -c Release .libsodium-pack/libsodium.pkgproj
