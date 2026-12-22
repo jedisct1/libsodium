@@ -485,16 +485,17 @@ int
 sodium_ip2bin(unsigned char bin[16], const char *ip,
               size_t ip_len_) /* Some AIX versions define a macro named "ip_len" */
 {
-    const char   *ip_end = ip + ip_len_;
-    const char   *end    = ip;
+    const char   *end;
     const char   *zone   = NULL;
     const char   *z;
     unsigned char v4[4];
+    size_t        i;
     int           is_ipv6;
 
-    for (; end < ip_end && *end != 0; end++) {
+    for (i = 0U; i < ip_len_ && ip[i] != 0; i++) {
         /* empty */
     }
+    end = ip + i;
     zone = (const char *) memchr(ip, '%', (size_t) (end - ip));
     if (zone != NULL) {
         for (z = zone + 1; z < end; z++) {
