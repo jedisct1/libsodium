@@ -1,3 +1,5 @@
+#include <errno.h>
+
 #include "crypto_xof_turboshake256.h"
 #include "private/common.h"
 #include "ref/turboshake256_ref.h"
@@ -47,6 +49,10 @@ crypto_xof_turboshake256_init_with_domain(crypto_xof_turboshake256_state *state,
 
     COMPILER_ASSERT(sizeof(crypto_xof_turboshake256_state) >= sizeof(turboshake256_state_internal));
 
+    if (domain < 0x01 || domain > 0x7F) {
+        errno = EINVAL;
+        return -1;
+    }
     return turboshake256_ref_init_with_domain(st, domain);
 }
 

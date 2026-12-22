@@ -170,7 +170,7 @@ main(void)
     crypto_xof_turboshake256_update(&state, msg_abc, 3);
     crypto_xof_turboshake256_squeeze(&state, out, 32);
 
-    crypto_xof_turboshake256_init_with_domain(&state, 0x99);
+    assert(crypto_xof_turboshake256_init_with_domain(&state, 0x0B) == 0);
     crypto_xof_turboshake256_update(&state, msg_abc, 3);
     crypto_xof_turboshake256_squeeze(&state, out + 32, 32);
 
@@ -178,6 +178,18 @@ main(void)
         printf("Custom domain byte test failed (outputs should differ)\n");
         return 1;
     }
+
+    errno = 0;
+    assert(crypto_xof_turboshake256_init_with_domain(&state, 0x00) == -1);
+    assert(errno == EINVAL);
+    errno = 0;
+    assert(crypto_xof_turboshake256_init_with_domain(&state, 0x80) == -1);
+    assert(errno == EINVAL);
+    errno = 0;
+    assert(crypto_xof_turboshake256_init_with_domain(&state, 0xFF) == -1);
+    assert(errno == EINVAL);
+    assert(crypto_xof_turboshake256_init_with_domain(&state, 0x01) == 0);
+    assert(crypto_xof_turboshake256_init_with_domain(&state, 0x7F) == 0);
 
     /* Test standard domain constant */
     crypto_xof_turboshake256_init_with_domain(&state, crypto_xof_turboshake256_domain_standard());
@@ -189,12 +201,11 @@ main(void)
         return 1;
     }
 
-    /* Test domain byte with MSB set when padding overlaps */
     {
         unsigned char       msg[crypto_xof_turboshake256_BLOCKBYTES - 1];
         unsigned char       out_manual[32];
         unsigned char       out_impl[32];
-        const unsigned char domain = 0x99;
+        const unsigned char domain = 0x0B;
 
         memset(msg, 0xAA, sizeof msg);
 

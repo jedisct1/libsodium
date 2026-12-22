@@ -1,3 +1,5 @@
+#include <errno.h>
+
 #include "crypto_xof_shake256.h"
 #include "private/common.h"
 #include "ref/shake256_ref.h"
@@ -46,6 +48,10 @@ crypto_xof_shake256_init_with_domain(crypto_xof_shake256_state *state, unsigned 
 
     COMPILER_ASSERT(sizeof(crypto_xof_shake256_state) >= sizeof(shake256_state_internal));
 
+    if (domain < 0x01 || domain > 0x7F) {
+        errno = EINVAL;
+        return -1;
+    }
     return shake256_ref_init_with_domain(st, domain);
 }
 
