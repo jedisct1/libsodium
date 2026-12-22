@@ -459,6 +459,7 @@ main(void)
 
             assert(sodium_ip2bin(ip1, "192.168.1.1", 100) == 0);
             assert(sodium_ip2bin(ip2, "192.168.1.1", strlen("192.168.1.1")) == 0);
+            assert(sodium_ip2bin(ip1, "192.168.1.1", SIZE_MAX) == 0);
             assert(memcmp(ip1, ip2, 16) == 0);
 
             assert(sodium_ip2bin(ip1, "::1", 100) == 0);
