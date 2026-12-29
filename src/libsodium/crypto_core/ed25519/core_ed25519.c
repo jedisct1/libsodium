@@ -134,9 +134,11 @@ crypto_core_ed25519_scalar_random(unsigned char *r)
 int
 crypto_core_ed25519_scalar_invert(unsigned char *recip, const unsigned char *s)
 {
+    const int s_is_zero = sodium_is_zero(s, crypto_core_ed25519_SCALARBYTES);
+
     sc25519_invert(recip, s);
 
-    return - sodium_is_zero(s, crypto_core_ed25519_SCALARBYTES);
+    return -s_is_zero;
 }
 
 /* 2^252+27742317777372353535851937790883648493 */

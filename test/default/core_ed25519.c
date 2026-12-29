@@ -348,6 +348,14 @@ main(void)
         printf("crypto_core_ed25519_scalar_invert() failed\n");
     }
     assert(sodium_is_zero(sc, crypto_core_ed25519_SCALARBYTES));
+    memcpy(sc, L, crypto_core_ed25519_SCALARBYTES);
+    if (crypto_core_ed25519_scalar_invert(sc, sc) != 0) {
+        printf("crypto_core_ed25519_scalar_invert() failed\n");
+    }
+    assert(sodium_is_zero(sc, crypto_core_ed25519_SCALARBYTES));
+    memset(sc, 0, crypto_core_ed25519_SCALARBYTES);
+    assert(crypto_core_ed25519_scalar_invert(sc, sc) == -1);
+    assert(sodium_is_zero(sc, crypto_core_ed25519_SCALARBYTES));
 
     memset(sc, 0x69, crypto_core_ed25519_SCALARBYTES);
     memset(sc2, 0x42, crypto_core_ed25519_SCALARBYTES);
