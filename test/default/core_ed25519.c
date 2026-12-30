@@ -380,7 +380,7 @@ main(void)
     check_scalar_invert(L_p1);
     check_scalar_invert(sc_highbit);
     check_scalar_invert(sc_slow_invert);
-    if (crypto_core_ed25519_scalar_invert(sc, L) != 0) {
+    if (crypto_core_ed25519_scalar_invert(sc, L) != -1) {
         printf("crypto_core_ed25519_scalar_invert() failed\n");
     }
     assert(sodium_is_zero(sc, crypto_core_ed25519_SCALARBYTES));
